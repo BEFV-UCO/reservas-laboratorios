@@ -62,6 +62,13 @@
     .grid{font-size:12px}
     .res{padding:3px 4px;font-size:11px}
     .colhead{padding:6px 2px;font-size:12px}
+    .labs .sepv{display:none}
+    .labs button{padding:6px 10px;font-size:13px}
+    .favcard button.area{min-width:0;flex:1 1 100%}
+    .ag-caja{padding:2px 10px 8px}
+    .ag-item{gap:9px;padding:8px 10px}
+    .ag-h{font-size:15px;min-width:46px}
+    .ag-t b{font-size:14px}
   }
   .panel-app .instalar{font:inherit;font-weight:700;background:var(--navy);color:#fff;border:none;border-radius:10px;padding:9px 16px;cursor:pointer}
   header.cab{background:var(--panel);border-bottom:1px solid var(--line);padding:16px 24px 0}
@@ -72,6 +79,54 @@
   .labs button,.tabs button,.nav button{font:inherit;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;padding:6px 12px;cursor:pointer}
   .labs button.on{background:var(--accent);border-color:var(--accent);color:#fff}
   .labs button{font-weight:600}
+  .labs{align-items:center}
+  .labs button.atajo{border-style:dashed}
+  .labs button.atajo.on{background:var(--accent-soft);color:var(--navy);border-color:var(--navy);border-style:solid}
+  .labs button.lab.on{background:var(--accent);border-color:var(--accent);color:#fff}
+  .labs button small{font-weight:400;opacity:.8}
+  .labs .chk{display:inline-grid;place-items:center;width:15px;height:15px;border:1.5px solid currentColor;border-radius:4px;margin-right:6px;font-size:11px;line-height:1;vertical-align:-2px;opacity:.85}
+  .labs .sepv{width:1px;height:22px;background:var(--line);margin:0 4px}
+  .labs .cambiar-fav{font-size:12.5px;color:var(--new);margin-left:6px}
+  .favcard{background:#fff;border:2px solid var(--navy);border-radius:12px;padding:14px 16px;margin-bottom:16px;box-shadow:0 6px 20px rgba(34,29,81,.08)}
+  .favcard .fila{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
+  .favcard .o{font-size:12.5px;color:var(--muted);margin-top:10px}
+  .favcard button{font:inherit;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 14px;cursor:pointer}
+  .favcard button.area{display:flex;flex-direction:column;align-items:flex-start;border:1.5px solid var(--navy);min-width:170px}
+  .favcard button.area b{color:var(--navy)} .favcard button.area small{color:var(--muted)}
+  .favcard button.area:hover{background:var(--accent-soft)}
+  .favcard button.ok{background:var(--navy);color:#fff;border-color:var(--navy);font-weight:700}
+  .favcard label{display:inline-flex;gap:6px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:6px 10px;cursor:pointer}
+  .aviso{background:#fff7dc;border:1px solid #e8bc26;border-radius:10px;padding:10px 14px;margin-bottom:16px;color:#5c4700}
+  /* Vista «Hoy y próximos días» */
+  #v-hoy{max-width:820px}
+  .ag-cab{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:4px 0 8px}
+  .ag-cab h2{font-family:"Palatino Linotype",Palatino,"Book Antiqua",serif;font-size:20px;margin:0;color:var(--navy)}
+  .ag-cab span{color:var(--muted);font-size:13px} .ag-cab a{color:var(--new)}
+  .ag-caja{background:#fff;border:1px solid var(--line);border-radius:12px;padding:4px 16px 10px}
+  .ag-dia h3{font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin:14px 0 6px;font-weight:700}
+  .ag-dia.es-hoy h3{color:var(--red)}
+  .ag-item{display:flex;align-items:center;gap:12px;padding:9px 12px;margin:6px 0;border-radius:10px;border-left:5px solid #999;background:var(--fondo,#f5f5f8)}
+  .ag-item.pasada{opacity:.55}
+  .ag-item.encurso{box-shadow:0 0 0 2px var(--navy)}
+  .ag-h{font-variant-numeric:tabular-nums;font-weight:700;font-size:16px;min-width:52px;line-height:1.1;color:var(--navy)}
+  .ag-h small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
+  .ag-t{flex:1;min-width:0} .ag-t b{display:block;font-size:15px} .ag-t span{font-size:12.5px;color:#4b4862}
+  .ag-lab{font-size:12px;font-weight:700;background:#fff;border:1px solid rgba(0,0,0,.12);border-radius:999px;padding:3px 10px;white-space:nowrap;color:var(--navy)}
+  .ag-ahora{font-size:11px;font-weight:700;background:var(--navy);color:#fff;border-radius:999px;padding:3px 9px;white-space:nowrap}
+  .ag-fin{font-size:11px;color:var(--muted);white-space:nowrap}
+  .ag-fest,.ag-vacio{color:var(--muted);font-style:italic;padding:4px 2px}
+  .ag-sig{margin:12px 2px 4px;padding:10px 12px;background:var(--accent-soft);border-radius:10px;font-size:13.5px}
+  .ag-otros{margin-top:18px}
+  .ag-otros summary{cursor:pointer;font-weight:700;color:var(--navy);font-size:15px;padding:10px 4px;list-style-position:inside}
+  .ag-otros summary small{font-weight:400;color:var(--muted);font-size:12.5px}
+  /* Vista semanal con varios laboratorios */
+  .subhead{font-size:11px;font-weight:600;padding:3px 2px;border-bottom:1px solid var(--line);text-align:center;color:var(--navy);background:#f6f5fa;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-right:1px dashed var(--line2)}
+  .subhead.fin{border-right:1px solid var(--line)}
+  .grid.multi .dia.sub{border-right:1px dashed var(--line2)}
+  .grid.multi .dia.fin-dia{border-right:1px solid #cfcde0}
+  .grid.multi .res{font-size:11px;padding:3px 4px}
+  .lab-tit{font-family:"Palatino Linotype",Palatino,"Book Antiqua",serif;color:var(--navy);margin:16px 0 8px;font-size:17px}
+  .lab-tit:first-child{margin-top:0}
   .tabs{display:flex;gap:2px;margin-top:12px}
   .tabs button{border:none;border-bottom:2px solid transparent;border-radius:0;padding:8px 14px;color:var(--muted);background:none}
   .tabs button.on{color:var(--ink);border-bottom-color:var(--accent);font-weight:600}
@@ -123,7 +178,20 @@
     .pagina .colhead{padding:5px 4px}
     .pagina .res{font-size:10.5px;padding:3px 5px}
     .pagina .vacia{padding:10px}
-    header .labs,.tabs,.nav button,.cambios,.nueva,.panel-ics,.panel-app{display:none !important}
+    .pagina .subhead{font-size:9.5px;padding:2px 1px}
+    .pagina .grid.multi .res{font-size:9.5px;padding:2px 3px}
+    .prep{break-inside:auto}
+    .tprep{border:1px solid #999;border-radius:0;font-size:11px}
+    .tprep th,.tprep td{border:1px solid #bbb;padding:5px 7px}
+    .tprep th{background:#eeedf5;color:var(--navy)}
+    .tprep tr.pdia td{background:#221d51;color:#fff;font-weight:700;font-size:11.5px}
+    .tprep td.nada{color:var(--muted);font-style:italic}
+    .tprep td.c{text-align:center;width:62px}
+    .tprep .caja{display:inline-block;width:13px;height:13px;border:1.5px solid #333;border-radius:2px}
+    .tprep th.obs,.tprep td.obs{width:30%}
+    .tprep tr{break-inside:avoid}
+    header .labs,.tabs,.nav button,.cambios,.nueva,.panel-ics,.panel-app,.favcard,.ag-cab a{display:none !important}
+    .ag-otros:not([open]){display:none}
     .logo-uco{--h:36px}
     body{background:#fff} main{padding:8px 0} .grid,table{border-color:#bbb}
   }
@@ -158,12 +226,16 @@
   </div>
   <div class="labs" id="labs"></div>
   <div class="tabs">
+    <button id="t-hoy" hidden>Hoy</button>
     <button id="t-sem" class="on">Semana</button>
     <button id="t-lis">Lista del periodo</button>
   </div>
 </div></header>
 <main>
+  <div id="aviso-datos"></div>
+  <div id="fav-card"></div>
   <div id="cambios"></div>
+  <section id="v-hoy" hidden></section>
   <section id="v-sem">
     <div class="nav">
       <button id="ant" title="Semana anterior">◀</button>
@@ -171,6 +243,7 @@
       <button id="sig" title="Semana siguiente">▶</button>
       <button id="hoy">Esta semana</button>
       <span class="esp"></span>
+      <button onclick="imprimir('prep')" title="Lista de la semana para preparar y recoger las prácticas">📋 Hoja de preparación</button>
       <button onclick="imprimir('semana')" title="Imprime solo la semana que se está viendo">Imprimir semana</button>
       <button onclick="imprimir('todo')" title="Imprime todas las semanas del periodo, una por página">Imprimir todo el periodo</button>
     </div>
@@ -260,26 +333,105 @@ const grupoTxt = g => g ? (/,| y /.test(g) ? 'Grupos ' : 'Grupo ') + g : '';
 const nombreRes = r => r.asignatura + (r.grupo ? ' · ' + grupoTxt(r.grupo) : '');
 const tipoTxt = t => t ? '('+t+') ' : '';
 
-let labIdx = 0, vista = 'sem';
+// ---------------------------------------------------------------------------
+// Laboratorios, áreas y favoritos («mis laboratorios»)
+// ---------------------------------------------------------------------------
+const AREAS = DATOS.areas || [];
+const CLAVE_FAV = 'reservas-labs-favoritos';
+const todosCod = () => DATOS.laboratorios.map(l => l.codigo);
+const labDe = c => DATOS.laboratorios.find(l => l.codigo === c);
+const corto = l => l.corto || l.nombre.replace(/^Laboratorio de /, '');
+function leerFav(){ try { return JSON.parse(localStorage.getItem(CLAVE_FAV) || 'null'); } catch (e) { return null; } }
+function guardarFav(v){ try { localStorage.setItem(CLAVE_FAV, JSON.stringify(v)); } catch (e) {} }
+
+let fav = leerFav();
+(() => {   // enlaces directos: #botanica, #ecologia, #fisiologia o #lab=0108LBO,0108LCO
+  const h = decodeURIComponent(location.hash.slice(1));
+  const a = AREAS.find(x => x.id === h);
+  if (a) { fav = a.labs.slice(); guardarFav(fav); }
+  else if (h.startsWith('lab=')) { fav = h.slice(4).split(',').map(x => x.trim().toUpperCase()); guardarFav(fav); }
+})();
+if (Array.isArray(fav)) fav = fav.filter(c => labDe(c)); else fav = null;
+if (fav && !fav.length) fav = null;
+
+const ordenados = () => { const f = fav || []; return [...f, ...todosCod().filter(c => !f.includes(c))]; };
+let sel = new Set(fav || [todosCod()[0]]);
+const selLabs = () => ordenados().filter(c => sel.has(c)).map(labDe).filter(Boolean);
+const mismos = (a, b) => a.length === b.length && a.every(x => b.includes(x));
+const esVivo = () => !!DATOS.cambios_dias;   // cuatrimestre que se actualiza cada noche
+let editandoFav = false;
+
+const AHORA = new Date();
 const HOY = (() => { const d = new Date(); d.setHours(0,0,0,0); return d; })();
 const hoyL = lunes(HOY);
 let primerL = lunes(dISO(DATOS.desde)), ultimoL = lunes(dISO(DATOS.hasta));
 let semana = (hoyL >= primerL && hoyL <= ultimoL) ? hoyL : primerL;
+const hoyEnPeriodo = () => HOY >= dISO(DATOS.desde) && HOY <= dISO(DATOS.hasta);
+let vista = hoyEnPeriodo() ? 'hoy' : 'sem';
+const ANCHO_MOVIL = 700;
+const tipoLargo = t => ({P: 'Prácticas', T: 'Teoría', S: 'Seminario', E: 'Examen'})[t] || (t ? '(' + t + ')' : '');
 
-function lab(){ return DATOS.laboratorios[labIdx]; }
+function tituloSel(labs){
+  const c = labs.map(l => l.codigo);
+  if (labs.length > 1 && labs.length === DATOS.laboratorios.length) return 'Todos los laboratorios';
+  if (labs.length === 1) return labs[0].nombre;
+  if (fav && mismos(c, fav)) { const a = AREAS.find(x => mismos(x.labs, c)); return 'Mis laboratorios' + (a ? ' · ' + a.nombre : ''); }
+  return labs.map(corto).join(' + ');
+}
 
 function cabecera(){
-  $('#titulo').textContent = lab().nombre;
+  const labs = selLabs();
+  $('#titulo').textContent = vista === 'hoy' ? 'Hoy y próximos días' : tituloSel(labs);
   $('#sub').textContent = (DATOS.etiqueta ? DATOS.etiqueta + ': del ' : 'Periodo consultado: del ') + larga(dISO(DATOS.desde)) + ' al ' + larga(dISO(DATOS.hasta)) +
     ' · Datos de SRA del ' + fmtGen(DATOS.generado);
   const cont = $('#labs'); cont.innerHTML = '';
-  if (DATOS.laboratorios.length > 1) DATOS.laboratorios.forEach((l,i) => {
-    const b = document.createElement('button'); b.textContent = l.nombre + ' (' + l.reservas.length + ')';
-    if (i === labIdx) b.className = 'on';
-    b.onclick = () => { labIdx = i; pintar(); }; cont.appendChild(b);
-  });
+  cont.hidden = vista === 'hoy' || DATOS.laboratorios.length < 2;
+  if (!cont.hidden) {
+    const boton = (html, cls, fn, title) => { const b = document.createElement('button'); b.innerHTML = html; b.className = cls; if (title) b.title = title; b.onclick = fn; cont.appendChild(b); };
+    if (fav) boton('★ Mis laboratorios', 'atajo' + (mismos([...sel], fav) ? ' on' : ''), () => { sel = new Set(fav); pintar(); }, 'Ver solo mis laboratorios');
+    boton('Todos', 'atajo' + (sel.size === DATOS.laboratorios.length ? ' on' : ''), () => { sel = new Set(todosCod()); pintar(); }, 'Ver los cuatro laboratorios');
+    const sep = document.createElement('span'); sep.className = 'sepv'; cont.appendChild(sep);
+    ordenados().forEach(c => {
+      const l = labDe(c), on = sel.has(c);
+      boton('<span class="chk">' + (on ? '✓' : '') + '</span>' + (fav && fav.includes(c) ? '★ ' : '') + esc(l.nombre) + ' <small>(' + l.reservas.length + ')</small>',
+        'lab' + (on ? ' on' : ''), () => { if (on && sel.size === 1) return; on ? sel.delete(c) : sel.add(c); pintar(); },
+        on ? 'Quitar de la vista' : 'Añadir a la vista');
+    });
+    const cf = document.createElement('a'); cf.href = '#'; cf.className = 'cambiar-fav'; cf.textContent = fav ? 'Cambiar mis laboratorios' : 'Elegir mis laboratorios';
+    cf.onclick = e => { e.preventDefault(); editandoFav = true; pintar(); }; cont.appendChild(cf);
+  }
   $('#pie').textContent = 'Fuente: consulta pública de ocupación del Sistema de Reserva de Aulas (SRA) de la Universidad de Córdoba. ' +
-    'Solo aparecen las reservas registradas en SRA. Código del espacio: ' + lab().codigo + '.';
+    'Solo aparecen las reservas registradas en SRA.';
+}
+
+// Tarjeta para elegir «mis laboratorios» (la primera vez, o al pulsar «Cambiar»)
+function tarjetaFav(){
+  const c = $('#fav-card');
+  if (fav && !editandoFav) { c.innerHTML = ''; return; }
+  const marcados = fav || [];
+  c.innerHTML = '<div class="favcard"><div><b>¿Cuáles son sus laboratorios?</b> La aplicación se abrirá siempre con ellos; los demás seguirán disponibles con un toque.</div>' +
+    (AREAS.length ? '<div class="fila">' + AREAS.map(a => '<button class="area" data-area="' + a.id + '"><b>' + esc(a.nombre) + '</b><small>' +
+      a.labs.map(x => esc(corto(labDe(x)))).join(' · ') + '</small></button>').join('') + '</div><div class="o">o elija laboratorios sueltos:</div>' : '') +
+    '<div class="fila">' + todosCod().map(x => '<label><input type="checkbox" value="' + x + '"' + (marcados.includes(x) ? ' checked' : '') + '> ' + esc(labDe(x).nombre) + '</label>').join('') +
+    '</div><div class="fila"><button class="ok">Guardar</button>' + (fav ? '<button class="cancelar">Cancelar</button>' : '<button class="cancelar">Ahora no</button>') + '</div></div>';
+  c.querySelectorAll('button.area').forEach(b => b.onclick = () => fijarFav(AREAS.find(a => a.id === b.dataset.area).labs));
+  c.querySelector('button.ok').onclick = () => { const v = [...c.querySelectorAll('input:checked')].map(i => i.value); if (v.length) fijarFav(v); };
+  c.querySelector('button.cancelar').onclick = () => { editandoFav = false; if (!fav) { fav = null; c.innerHTML = ''; noPreguntar = true; } pintar(); };
+}
+let noPreguntar = false;
+function fijarFav(v){
+  fav = ordenarComoDatos(v); guardarFav(fav); sel = new Set(fav); editandoFav = false; pintar();
+}
+const ordenarComoDatos = v => todosCod().filter(c => v.includes(c));
+
+// Aviso si los datos no se han actualizado (la actualización es cada noche)
+function avisoDatos(){
+  const c = $('#aviso-datos');
+  const horas = (AHORA - new Date(DATOS.generado)) / 36e5;
+  if (!esVivo() || !(horas > 36)) { c.innerHTML = ''; return; }
+  const dias = Math.floor(horas / 24);
+  c.innerHTML = '<div class="aviso">⚠️ Los datos son del ' + esc(fmtGen(DATOS.generado)) + ' (hace ' + dias + ' día' + (dias === 1 ? '' : 's') +
+    '): la actualización automática de las últimas noches no se ha completado. Si necesita confirmar una reserva reciente, consúltela en SRA.</div>';
 }
 
 // Suscripción a calendarios (solo en la versión web, si hay .ics)
@@ -288,7 +440,8 @@ function panelIcs(){
   const url = c => new URL(DATOS.ics[c], location.href).href;
   const fila = (txt, u) => '<div class="fila"><b style="min-width:210px">' + esc(txt) + '</b><input readonly value="' + esc(u) + '" onclick="this.select()">' +
     '<button onclick="navigator.clipboard.writeText(\'' + u + '\').then(()=>{this.textContent=\'✓ Copiado\'})">Copiar enlace</button></div>';
-  p.innerHTML = fila(lab().nombre, url(lab().codigo)) + (DATOS.ics.todos ? fila('Todos los laboratorios', url('todos')) : '') +
+  p.innerHTML = ordenados().filter(c => DATOS.ics[c]).map(c => fila((fav && fav.includes(c) ? '★ ' : '') + labDe(c).nombre, url(c))).join('') +
+    (DATOS.ics.todos ? fila('Todos los laboratorios', url('todos')) : '') +
     '<ol><li>Copie el enlace del calendario que quiera.</li>' +
     '<li><b>Outlook:</b> Agregar calendario → <b>Suscribirse desde la web</b> (o «Desde Internet») y pegue el enlace.</li>' +
     '<li><b>Thunderbird:</b> en la pestaña Calendario, <b>Nuevo calendario… → En la red</b>; pegue el enlace en «Ubicación», marque que no requiere credenciales, pulse <b>Buscar calendarios</b> y después <b>Suscribirse</b>.</li>' +
@@ -317,29 +470,35 @@ async function cargarPeriodo(id){
   $('#cargando').textContent = 'Cargando…';
   try {
     const d = await (await fetch(p.url, {cache: 'no-cache'})).json();
-    const cod = lab().codigo;
-    DATOS = Object.assign(d, {periodos: PERIODOS, ics: ICS});
-    labIdx = Math.max(0, DATOS.laboratorios.findIndex(l => l.codigo === cod));
+    DATOS = Object.assign(d, {periodos: PERIODOS, ics: ICS, areas: AREAS, pwa: DATOS.pwa});
     primerL = lunes(dISO(DATOS.desde)); ultimoL = lunes(dISO(DATOS.hasta));
     semana = (hoyL >= primerL && hoyL <= ultimoL) ? hoyL : primerL;
-    pintar(); $('#cargando').textContent = '';
+      pintar(); $('#cargando').textContent = '';
   } catch (e) {
     $('#cargando').textContent = 'No se pudo cargar ese periodo.';
   }
 }
 
-function cambios(){
-  const l = lab(), nuevas = l.reservas.filter(r => r.nuevo), el = l.eliminadas || [];
+// Cambios detectados (reservas nuevas y anuladas) en los laboratorios indicados
+function cambios(labs){
   const c = $('#cambios');
-  if (!l.consulta_anterior){ c.innerHTML = ''; return; }
+  const vivos = labs.filter(l => l.consulta_anterior);
+  if (!vivos.length){ c.innerHTML = ''; return; }
+  const multi = labs.length > 1;
+  const nuevas = vivos.flatMap(l => l.reservas.filter(r => r.nuevo).map(r => ({...r, lab: l})));
+  const el = vivos.flatMap(l => (l.eliminadas || []).map(r => ({...r, lab: l})));
+  const orden = (a, b) => a.fecha.localeCompare(b.fecha) || a.ini.localeCompare(b.ini);
+  nuevas.sort(orden); el.sort(orden);
   const N = DATOS.cambios_dias;
-  const desdeTxt = N ? 'en los últimos ' + N + ' días' : 'desde la consulta anterior (' + esc(fmtGen(l.consulta_anterior)) + ')';
+  const donde = multi ? 'en ' + (vista === 'hoy' && fav ? 'mis laboratorios' : 'estos laboratorios') : 'en este laboratorio';
+  const desdeTxt = N ? 'en los últimos ' + N + ' días' : 'desde la consulta anterior (' + esc(fmtGen(vivos[0].consulta_anterior)) + ')';
   if (!nuevas.length && !el.length){
-    c.innerHTML = '<div class="cambios">Sin cambios ' + desdeTxt + '.</div>'; return;
+    c.innerHTML = '<div class="cambios">Sin cambios ' + donde + ' ' + desdeTxt + '.</div>'; return;
   }
   const det = r => r.detectado ? ' <span style="color:var(--muted)">— detectado el ' + corta(dISO(r.detectado)) + '</span>' : '';
-  const item = r => '<li>' + DIAS[(dISO(r.fecha).getDay()+6)%7] + ' ' + larga(dISO(r.fecha)) + ', ' + r.ini + '–' + r.fin + ': ' + esc(tipoTxt(r.tipo) + nombreRes(r)) + det(r) + '</li>';
-  c.innerHTML = '<details class="cambios"' + (nuevas.length + el.length <= 6 ? ' open' : '') + '><summary>Cambios ' + desdeTxt + ': ' +
+  const item = r => '<li>' + (multi ? '<b>' + esc(corto(r.lab)) + ':</b> ' : '') + DIAS[(dISO(r.fecha).getDay()+6)%7] + ' ' + larga(dISO(r.fecha)) + ', ' + r.ini + '–' + r.fin + ': ' +
+    esc(tipoTxt(r.tipo) + nombreRes(r)) + det(r) + '</li>';
+  c.innerHTML = '<details class="cambios"' + (nuevas.length + el.length <= 6 ? ' open' : '') + '><summary>Cambios ' + donde + ' ' + desdeTxt + ': ' +
     '<span class="n">' + nuevas.length + ' nueva' + (nuevas.length===1?'':'s') + '</span> · ' +
     '<span class="e">' + el.length + ' ya no aparece' + (el.length===1?'':'n') + '</span></summary>' +
     (nuevas.length ? '<div><b>Nuevas</b> (marcadas con <span class="badge">NUEVA</span>):</div><ul>' + nuevas.map(item).join('') + '</ul>' : '') +
@@ -347,122 +506,260 @@ function cambios(){
     '</details>';
 }
 
+// ---------------------------------------------------------------------------
+// Vista «Hoy y próximos días»
+// ---------------------------------------------------------------------------
+const DIAS_AGENDA = 7;
+function agenda(labs, dias){
+  const multi = labs.length > 1;
+  let html = '', total = 0;
+  const festivos = Object.fromEntries(labs.flatMap(l => l.festivos || []).map(f => [f.fecha, f.nombre]));
+  dias.forEach((d, i) => {
+    const iso = fISO(d);
+    const rs = labs.flatMap(l => l.reservas.filter(r => r.fecha === iso).map(r => ({...r, lab: l})))
+      .sort((a, b) => min(a.ini) - min(b.ini) || labs.indexOf(a.lab) - labs.indexOf(b.lab));
+    const finde = d.getDay() % 6 === 0;
+    if (!rs.length && i > 1) return;             // hoy y mañana se muestran siempre; el resto, solo si hay reservas
+    total += rs.length;
+    const rel = i === 0 ? 'Hoy · ' : i === 1 ? 'Mañana · ' : '';
+    html += '<div class="ag-dia' + (i === 0 ? ' es-hoy' : '') + '"><h3>' + rel + DIAS[(d.getDay()+6)%7] + ' ' + d.getDate() + ' de ' + MESES_L[d.getMonth()] + '</h3>';
+    if (festivos[iso]) html += '<div class="ag-fest">No lectivo: ' + esc(festivos[iso]) + '</div>';
+    else if (!rs.length) html += '<div class="ag-vacio">' + (finde ? 'Fin de semana' : 'Sin reservas') + '</div>';
+    const ahoraMin = AHORA.getHours() * 60 + AHORA.getMinutes();
+    rs.forEach(r => {
+      const [fondo, borde] = color(r.asignatura);
+      let estado = '';
+      if (i === 0) estado = ahoraMin >= min(r.fin) ? 'pasada' : ahoraMin >= min(r.ini) ? 'encurso' : '';
+      html += '<div class="ag-item ' + estado + '" style="border-left-color:' + borde + ';--fondo:' + fondo + '">' +
+        '<div class="ag-h">' + r.ini + '<small>' + r.fin + '</small></div>' +
+        '<div class="ag-t"><b>' + (r.nuevo ? '<span class="badge">NUEVA</span> ' : '') + esc(r.asignatura) + '</b>' +
+        '<span>' + [esc(grupoTxt(r.grupo)), esc(tipoLargo(r.tipo))].filter(Boolean).join(' · ') + '</span></div>' +
+        (estado === 'encurso' ? '<span class="ag-ahora">En curso</span>' : estado === 'pasada' ? '<span class="ag-fin">Terminada</span>' : '') +
+        (multi ? '<span class="ag-lab">' + esc(corto(r.lab)) + '</span>' : '') + '</div>';
+    });
+    html += '</div>';
+  });
+  return {html, total};
+}
+function siguiente(labs, despuesDe){
+  const lim = fISO(despuesDe);
+  const rs = labs.flatMap(l => l.reservas.filter(r => r.fecha > lim).map(r => ({...r, lab: l})))
+    .sort((a, b) => a.fecha.localeCompare(b.fecha) || a.ini.localeCompare(b.ini));
+  return rs[0];
+}
+function pintarHoy(){
+  const v = $('#v-hoy');
+  const dias = Array.from({length: DIAS_AGENDA}, (_, i) => addD(HOY, i));
+  const finA = dias[dias.length - 1];
+  const mis = (fav || []).map(labDe).filter(Boolean);
+  const otros = DATOS.laboratorios.filter(l => !(fav || []).includes(l.codigo));
+  const sigTxt = labs => { const s = siguiente(labs, finA);
+    return '<div class="ag-sig">' + (s ? 'Próxima reserva: <b>' + DIAS[(dISO(s.fecha).getDay()+6)%7].toLowerCase() + ' ' + larga(dISO(s.fecha)) + '</b>, ' + s.ini + ', ' +
+      esc(s.asignatura) + (labs.length > 1 ? ' (' + esc(corto(s.lab)) + ')' : '') : 'No hay más reservas en SRA este cuatrimestre.') + '</div>'; };
+  let html = '';
+  if (mis.length) {
+    const a = agenda(mis, dias);
+    html += '<div class="ag-cab"><h2>' + (mis.length > 1 ? 'Mis laboratorios' : esc(mis[0].nombre)) + '</h2>' +
+      '<span>' + (mis.length > 1 ? mis.map(l => esc(corto(l))).join(' · ') + ' · ' : '') + '<a href="#" id="cambiar-fav">Cambiar</a></span></div>' +
+      '<div class="ag-caja">' + a.html + (a.total ? '' : sigTxt(mis)) + '</div>';
+  }
+  if (otros.length) {
+    const b = agenda(otros, dias);
+    const cuerpo = '<div class="ag-caja">' + b.html + (b.total ? '' : sigTxt(otros)) + '</div>';
+    html += mis.length
+      ? '<details class="ag-otros"><summary>Resto de laboratorios <small>· ' + b.total + ' reserva' + (b.total === 1 ? '' : 's') + ' en los próximos ' + DIAS_AGENDA + ' días · ' +
+        otros.map(l => esc(corto(l))).join(', ') + '</small></summary>' + cuerpo + '</details>'
+      : '<div class="ag-cab"><h2>Todos los laboratorios</h2></div>' + cuerpo;
+  }
+  v.innerHTML = html;
+  const cf = $('#cambiar-fav'); if (cf) cf.onclick = e => { e.preventDefault(); editandoFav = true; pintar(); window.scrollTo(0, 0); };
+}
+
+// ---------------------------------------------------------------------------
+// Vista semanal (uno o varios laboratorios)
+// ---------------------------------------------------------------------------
 function tituloSemana(L){ const fin = addD(L, 6); return 'Semana del ' + corta(L) + ' al ' + corta(fin) + ' ' + fin.getFullYear(); }
 
 function pintarSemana(){
   $('#semtit').textContent = tituloSemana(semana);
   $('#ant').disabled = semana <= primerL; $('#sig').disabled = semana >= ultimoL;
   const g = $('#grid'); g.innerHTML = '';
-  construirSemana(semana, 22, false).forEach(n => g.appendChild(n));
+  const labs = selLabs();
+  if (labs.length > 1 && innerWidth < ANCHO_MOVIL) {
+    // En el móvil, varios laboratorios uno debajo de otro
+    const fin = addD(semana, 6);
+    labs.forEach(l => { const h = document.createElement('h3'); h.className = 'lab-tit'; h.textContent = l.nombre; g.appendChild(h);
+      const hay = l.reservas.some(r => { const d = dISO(r.fecha); return d >= semana && d <= fin; });
+      if (!hay) { const v = document.createElement('div'); v.className = 'vacia'; v.textContent = 'Sin reservas en SRA esta semana.'; g.appendChild(v); return; }
+      construirSemana(semana, 22, false, [l]).forEach(n => g.appendChild(n)); });
+  } else construirSemana(semana, 22, false, labs).forEach(n => g.appendChild(n));
 }
 
-// Devuelve los nodos (cuadrícula + aviso si está vacía) de la semana que empieza el lunes L
-function construirSemana(L, SL, imprimir){
-  const semana = L, l = lab(), fin = addD(semana, 6), nodos = [];
-  const delaSemana = l.reservas.filter(r => { const d = dISO(r.fecha); return d >= semana && d <= fin; });
-  const fest = Object.fromEntries((l.festivos||[]).map(f => [f.fecha, f.nombre]));
-  const nDias = delaSemana.some(r => dISO(r.fecha).getDay() === 6) ? 6 : 5;
+// Devuelve los nodos (cuadrícula + aviso si está vacía) de la semana que empieza el lunes L.
+// Con varios laboratorios, cada día se divide en una columna por laboratorio.
+function construirSemana(L, SL, imprimir, labs){
+  labs = labs || selLabs();
+  const fin = addD(L, 6), nodos = [], nL = labs.length;
+  const enSemana = l => l.reservas.filter(r => { const d = dISO(r.fecha); return d >= L && d <= fin; });
+  const porLab = labs.map(l => enSemana(l));
+  const todas = porLab.flat();
+  const fest = Object.fromEntries(labs.flatMap(l => l.festivos || []).map(f => [f.fecha, f.nombre]));
+  const nDias = todas.some(r => dISO(r.fecha).getDay() === 6) ? 6 : 5;
   let h0 = H0, h1 = H1;
-  delaSemana.forEach(r => { h0 = Math.min(h0, Math.floor(min(r.ini)/60)*60); h1 = Math.max(h1, Math.ceil(min(r.fin)/60)*60); });
+  todas.forEach(r => { h0 = Math.min(h0, Math.floor(min(r.ini)/60)*60); h1 = Math.max(h1, Math.ceil(min(r.fin)/60)*60); });
   const slots = (h1-h0)/30, alto = slots * SL;
   const pos = x => imprimir ? (x / slots * 100) + '%' : (x * SL) + 'px';   // x en medias horas
   const altoCss = imprimir ? 'var(--alto)' : alto + 'px';
-  const grid = document.createElement('div'); grid.className = 'grid';
-  grid.style.gridTemplateColumns = '54px repeat(' + nDias + ', 1fr)';
-  grid.innerHTML = '<div class="colhead"></div>' + Array.from({length:nDias}, (_,i) => {
-    const d = addD(semana, i), hoy = !imprimir && fISO(d) === fISO(new Date());
-    return '<div class="colhead' + (hoy?' hoy':'') + '">' + DIAS[i] + '<small>' + corta(d) + (hoy?' · hoy':'') + '</small></div>';
-  }).join('');
+  const grid = document.createElement('div'); grid.className = 'grid' + (nL > 1 ? ' multi' : '');
+  grid.style.gridTemplateColumns = '54px repeat(' + nDias * nL + ', 1fr)';
+  let cab = '<div class="colhead"' + (nL > 1 ? ' style="grid-row:span 2"' : '') + '></div>';
+  for (let i = 0; i < nDias; i++) {
+    const d = addD(L, i), hoy = !imprimir && fISO(d) === fISO(new Date());
+    cab += '<div class="colhead' + (hoy ? ' hoy' : '') + '"' + (nL > 1 ? ' style="grid-column:span ' + nL + '"' : '') + '>' + DIAS[i] + '<small>' + corta(d) + (hoy ? ' · hoy' : '') + '</small></div>';
+  }
+  if (nL > 1) for (let i = 0; i < nDias; i++) labs.forEach((l, j) => { cab += '<div class="subhead' + (j === nL - 1 ? ' fin' : '') + '" title="' + esc(l.nombre) + '">' + esc(corto(l)) + '</div>'; });
+  grid.innerHTML = cab;
   const horas = document.createElement('div'); horas.className = 'horas'; horas.style.height = altoCss;
   for (let m = h0; m < h1; m += 60){ const t = document.createElement('div'); t.style.top = pos((m-h0)/30); t.textContent = String(m/60).padStart(2,'0') + ':00'; horas.appendChild(t); }
   grid.appendChild(horas);
   for (let i = 0; i < nDias; i++){
-    const d = addD(semana, i), iso = fISO(d), col = document.createElement('div');
-    col.className = 'dia' + (fest[iso] ? ' festivo' : ''); col.style.height = altoCss;
-    for (let s = 0; s < slots; s++){ const ln = document.createElement('div'); ln.className = 'linea' + (s%2===0?' h':''); ln.style.top = pos(s); col.appendChild(ln); }
-    if (fest[iso]) col.innerHTML += '<div class="fest">' + esc(fest[iso]) + '</div>';
-    // reservas del día, repartidas en columnas si se solapan
-    const rs = delaSemana.filter(r => r.fecha === iso).sort((a,b) => min(a.ini) - min(b.ini));
-    const finCol = [];
-    rs.forEach(r => { let k = finCol.findIndex(f => f <= min(r.ini)); if (k < 0){ k = finCol.length; finCol.push(0); } finCol[k] = min(r.fin); r._col = k; });
-    const nc = Math.max(1, finCol.length);
-    rs.forEach(r => {
-      const b = document.createElement('div'); b.className = 'res';
-      b.style.top = 'calc(' + pos((min(r.ini)-h0)/30) + ' + 1px)';
-      b.style.height = 'calc(' + pos((min(r.fin)-min(r.ini))/30) + ' - 2px)';
-      b.style.left = 'calc(' + (r._col*100/nc) + '% + 3px)'; b.style.width = 'calc(' + (100/nc) + '% - 6px)';
-      const [fondo, borde] = color(r.asignatura); b.style.background = fondo; b.style.borderLeftColor = borde;
-      b.title = tipoTxt(r.tipo) + nombreRes(r) + '\n' + r.ini + '–' + r.fin;
-      b.innerHTML = (r.nuevo ? '<span class="badge">NUEVA</span> ' : '') + '<b>' + esc(r.asignatura) + '</b>' +
-        (r.grupo ? esc(grupoTxt(r.grupo)) + '<br>' : '') + '<span class="hh">' + r.ini + '–' + r.fin + (r.tipo ? ' · (' + esc(r.tipo) + ')' : '') + '</span>';
-      col.appendChild(b);
+    const d = addD(L, i), iso = fISO(d);
+    labs.forEach((l, j) => {
+      const col = document.createElement('div');
+      col.className = 'dia' + (fest[iso] ? ' festivo' : '') + (nL > 1 ? (j === nL - 1 ? ' fin-dia' : ' sub') : '');
+      col.style.height = altoCss;
+      for (let s = 0; s < slots; s++){ const ln = document.createElement('div'); ln.className = 'linea' + (s%2===0?' h':''); ln.style.top = pos(s); col.appendChild(ln); }
+      if (fest[iso] && j === 0) col.innerHTML += '<div class="fest">' + esc(fest[iso]) + '</div>';
+      // reservas del día, repartidas en columnas si se solapan
+      const rs = porLab[j].filter(r => r.fecha === iso).sort((a,b) => min(a.ini) - min(b.ini));
+      const finCol = [];
+      rs.forEach(r => { let k = finCol.findIndex(f => f <= min(r.ini)); if (k < 0){ k = finCol.length; finCol.push(0); } finCol[k] = min(r.fin); r._col = k; });
+      const nc = Math.max(1, finCol.length);
+      rs.forEach(r => {
+        const b = document.createElement('div'); b.className = 'res';
+        b.style.top = 'calc(' + pos((min(r.ini)-h0)/30) + ' + 1px)';
+        b.style.height = 'calc(' + pos((min(r.fin)-min(r.ini))/30) + ' - 2px)';
+        b.style.left = 'calc(' + (r._col*100/nc) + '% + 2px)'; b.style.width = 'calc(' + (100/nc) + '% - 4px)';
+        const [fondo, borde] = color(r.asignatura); b.style.background = fondo; b.style.borderLeftColor = borde;
+        b.title = (nL > 1 ? l.nombre + '\n' : '') + tipoTxt(r.tipo) + nombreRes(r) + '\n' + r.ini + '–' + r.fin;
+        b.innerHTML = (r.nuevo ? '<span class="badge">NUEVA</span> ' : '') + '<b>' + esc(r.asignatura) + '</b>' +
+          (r.grupo ? esc(grupoTxt(r.grupo)) + '<br>' : '') + '<span class="hh">' + r.ini + '–' + r.fin + (r.tipo ? ' · (' + esc(r.tipo) + ')' : '') + '</span>';
+        col.appendChild(b);
+      });
+      grid.appendChild(col);
     });
-    grid.appendChild(col);
   }
   nodos.push(grid);
-  if (!delaSemana.length){ const v = document.createElement('div'); v.className = 'vacia'; v.textContent = 'Sin reservas en SRA esta semana.'; nodos.push(v); }
+  if (!todas.length){ const v = document.createElement('div'); v.className = 'vacia'; v.textContent = 'Sin reservas en SRA esta semana.'; nodos.push(v); }
   return nodos;
 }
 
-// Impresión de la vista «Semana»: la semana visible o todas las del periodo, una por página
+// ---------------------------------------------------------------------------
+// Impresión: semana, todo el periodo u hoja de preparación
+// ---------------------------------------------------------------------------
 let modoImpresion = 'todo';   // Ctrl+P imprime todo el periodo
 function imprimir(modo){ modoImpresion = modo; window.print(); }
+function cabeceraPagina(titulo){
+  const logo = document.querySelector('.marca .logo-uco');
+  const cab = document.createElement('div'); cab.className = 'pcab';
+  cab.innerHTML = (logo ? logo.outerHTML : '') + '<div class="ptxt"><div class="plab">' + titulo + '</div>' +
+    '<div class="pmeta">Departamento de Botánica, Ecología y Fisiología Vegetal · Reservas en SRA consultadas el ' + esc(fmtGen(DATOS.generado)) + '</div></div>';
+  return cab;
+}
+function hojaPreparacion(L, labs){
+  const fin = addD(L, 6), multi = labs.length > 1;
+  const pag = document.createElement('section'); pag.className = 'pagina prep';
+  pag.appendChild(cabeceraPagina('Hoja de preparación · ' + esc(tituloSel(labs)) + ' · ' + tituloSemana(L)));
+  const rs = labs.flatMap(l => l.reservas.filter(r => { const d = dISO(r.fecha); return d >= L && d <= fin; }).map(r => ({...r, lab: l})))
+    .sort((a, b) => a.fecha.localeCompare(b.fecha) || a.ini.localeCompare(b.ini) || labs.indexOf(a.lab) - labs.indexOf(b.lab));
+  const fest = Object.fromEntries(labs.flatMap(l => l.festivos || []).map(f => [f.fecha, f.nombre]));
+  let html = '<table class="tprep"><thead><tr><th>Horario</th>' + (multi ? '<th>Laboratorio</th>' : '') +
+    '<th>Asignatura</th><th>Grupo</th><th class="c">Preparado</th><th class="c">Recogido</th><th class="obs">Observaciones</th></tr></thead><tbody>';
+  const cols = multi ? 7 : 6;
+  for (let i = 0; i < 7; i++) {
+    const d = addD(L, i), iso = fISO(d), del = rs.filter(r => r.fecha === iso);
+    if (!del.length && (i > 4 || !fest[iso])) { if (i < 5) html += '<tr class="pdia"><td colspan="' + cols + '">' + DIAS[i] + ' ' + corta(d) + '</td></tr><tr><td colspan="' + cols + '" class="nada">Sin reservas</td></tr>'; continue; }
+    html += '<tr class="pdia"><td colspan="' + cols + '">' + DIAS[i] + ' ' + corta(d) + (fest[iso] ? ' · No lectivo: ' + esc(fest[iso]) : '') + '</td></tr>';
+    del.forEach(r => {
+      html += '<tr><td class="h">' + r.ini + '–' + r.fin + '</td>' + (multi ? '<td>' + esc(corto(r.lab)) + '</td>' : '') +
+        '<td><b>' + esc(r.asignatura) + '</b>' + (r.tipo ? ' <small>' + esc(tipoLargo(r.tipo)) + '</small>' : '') + '</td><td>' + esc(r.grupo) + '</td>' +
+        '<td class="c"><span class="caja"></span></td><td class="c"><span class="caja"></span></td><td class="obs"></td></tr>';
+    });
+  }
+  pag.insertAdjacentHTML('beforeend', html + '</tbody></table>');
+  return pag;
+}
 function prepararImpresion(){
   const cont = $('#impresion'); cont.innerHTML = '';
   if (vista !== 'sem') { document.body.classList.remove('imprime-semanas'); return; }
   document.body.classList.add('imprime-semanas');
-  const l = lab(), logo = document.querySelector('.marca .logo-uco');
+  const labs = selLabs();
+  if (modoImpresion === 'prep') { cont.appendChild(hojaPreparacion(semana, labs)); return; }
+  // Hasta dos laboratorios en la misma página; con más, una página por laboratorio
+  const grupos = labs.length <= 2 ? [labs] : labs.map(l => [l]);
   const ini = modoImpresion === 'semana' ? semana : primerL, finI = modoImpresion === 'semana' ? semana : ultimoL;
   for (let L = new Date(ini); L <= finI; L = addD(L, 7)){
-    const pag = document.createElement('section'); pag.className = 'pagina';
-    const cab = document.createElement('div'); cab.className = 'pcab';
-    cab.innerHTML = (logo ? logo.outerHTML : '') + '<div class="ptxt"><div class="plab">' + esc(l.nombre) + ' · ' + tituloSemana(L) + '</div>' +
-      '<div class="pmeta">Departamento de Botánica, Ecología y Fisiología Vegetal · Reservas en SRA consultadas el ' + esc(fmtGen(DATOS.generado)) + '</div></div>';
-    pag.appendChild(cab);
-    construirSemana(L, 22, true).forEach(n => pag.appendChild(n));
-    cont.appendChild(pag);
+    grupos.forEach(g => {
+      const pag = document.createElement('section'); pag.className = 'pagina';
+      pag.appendChild(cabeceraPagina(esc(tituloSel(g)) + ' · ' + tituloSemana(L)));
+      construirSemana(L, 22, true, g).forEach(n => pag.appendChild(n));
+      cont.appendChild(pag);
+    });
   }
 }
 window.addEventListener('beforeprint', prepararImpresion);
 window.addEventListener('afterprint', () => { $('#impresion').innerHTML = ''; document.body.classList.remove('imprime-semanas'); modoImpresion = 'todo'; });
 
+// ---------------------------------------------------------------------------
+// Lista del periodo (uno o varios laboratorios)
+// ---------------------------------------------------------------------------
 function pintarLista(){
-  const l = lab(), cont = $('#lista');
-  const fest = (l.festivos||[]).filter(f => f.fecha >= DATOS.desde && f.fecha <= DATOS.hasta && dISO(f.fecha).getDay() % 6 !== 0);
-  const filas = [...l.reservas.map(r => ({...r, t:'r'})), ...fest.map(f => ({fecha:f.fecha, ini:'', t:'f', nombre:f.nombre}))]
+  const labs = selLabs(), multi = labs.length > 1, cont = $('#lista');
+  const fest = Object.entries(Object.fromEntries(labs.flatMap(l => l.festivos || []).map(f => [f.fecha, f.nombre])))
+    .filter(([f]) => f >= DATOS.desde && f <= DATOS.hasta && dISO(f).getDay() % 6 !== 0);
+  const filas = [...labs.flatMap(l => l.reservas.map(r => ({...r, t:'r', lab: l}))), ...fest.map(([f, n]) => ({fecha: f, ini: '', t: 'f', nombre: n}))]
     .sort((a,b) => a.fecha.localeCompare(b.fecha) || a.ini.localeCompare(b.ini));
   if (!filas.length){ cont.innerHTML = '<div class="vacia">No hay reservas en SRA para este periodo.</div>'; return; }
-  let html = '<table><thead><tr><th>Día</th><th>Horario</th><th>Asignatura</th><th>Grupo</th><th>Tipo</th></tr></thead><tbody>', sem = '';
+  const cols = multi ? 6 : 5;
+  let html = '<table><thead><tr><th>Día</th><th>Horario</th>' + (multi ? '<th>Laboratorio</th>' : '') + '<th>Asignatura</th><th>Grupo</th><th>Tipo</th></tr></thead><tbody>', sem = '';
   filas.forEach(r => {
     const d = dISO(r.fecha), L = lunes(d), k = fISO(L);
-    if (k !== sem){ sem = k; html += '<tr class="sem"><td colspan="5">Semana del ' + corta(L) + ' al ' + corta(addD(L,6)) + '</td></tr>'; }
+    if (k !== sem){ sem = k; html += '<tr class="sem"><td colspan="' + cols + '">Semana del ' + corta(L) + ' al ' + corta(addD(L,6)) + '</td></tr>'; }
     const dia = DIAS[(d.getDay()+6)%7] + ' ' + corta(d);
     html += r.t === 'f'
-      ? '<tr class="fe"><td>' + dia + '</td><td colspan="4">No lectivo: '+ esc(r.nombre) + '</td></tr>'
-      : '<tr><td>' + dia + '</td><td class="h">' + r.ini + '–' + r.fin + '</td><td>' + (r.nuevo ? '<span class="badge">NUEVA</span> ' : '') +
-        esc(r.asignatura) + '</td><td>' + esc(r.grupo) + '</td><td>' + esc(r.tipo) + '</td></tr>';
+      ? '<tr class="fe"><td>' + dia + '</td><td colspan="' + (cols - 1) + '">No lectivo: '+ esc(r.nombre) + '</td></tr>'
+      : '<tr><td>' + dia + '</td><td class="h">' + r.ini + '–' + r.fin + '</td>' + (multi ? '<td>' + esc(corto(r.lab)) + '</td>' : '') +
+        '<td>' + (r.nuevo ? '<span class="badge">NUEVA</span> ' : '') + esc(r.asignatura) + '</td><td>' + esc(r.grupo) + '</td><td>' + esc(tipoLargo(r.tipo)) + '</td></tr>';
   });
   cont.innerHTML = html + '</tbody></table>';
 }
 
+// ---------------------------------------------------------------------------
 function pintar(){
-  cabecera(); cambios(); panelIcs();
-  $('#t-sem').className = vista === 'sem' ? 'on' : ''; $('#t-lis').className = vista === 'lis' ? 'on' : '';
-  $('#v-sem').hidden = vista !== 'sem'; $('#v-lis').hidden = vista !== 'lis';
-  vista === 'sem' ? pintarSemana() : pintarLista();
+  if (!fav && !noPreguntar && DATOS.areas) editandoFav = true;   // primera visita: preguntar
+  if (vista === 'hoy' && !hoyEnPeriodo()) vista = 'sem';
+  cabecera(); tarjetaFav(); avisoDatos(); panelIcs();
+  cambios(vista === 'hoy' ? ((fav || []).length ? fav.map(labDe) : DATOS.laboratorios) : selLabs());
+  $('#t-hoy').hidden = !hoyEnPeriodo();
+  if (vista === 'hoy' && !hoyEnPeriodo()) vista = 'sem';
+  ['hoy', 'sem', 'lis'].forEach(v => { $('#t-' + v).className = vista === v ? 'on' : ''; $('#v-' + v).hidden = vista !== v; });
+  if (vista === 'hoy') pintarHoy(); else if (vista === 'sem') pintarSemana(); else pintarLista();
 }
 
 iniciarSelectores();
+$('#t-hoy').onclick = () => { vista = 'hoy'; pintar(); };
 $('#t-sem').onclick = () => { vista = 'sem'; pintar(); };
 $('#t-lis').onclick = () => { vista = 'lis'; pintar(); };
 $('#ant').onclick = () => { semana = addD(semana, -7); pintarSemana(); };
 $('#sig').onclick = () => { semana = addD(semana, 7); pintarSemana(); };
 $('#hoy').onclick = () => { semana = (hoyL >= primerL && hoyL <= ultimoL) ? hoyL : primerL; pintarSemana(); };
 document.addEventListener('keydown', e => {
-  if (vista !== 'sem') return;
+  if (vista !== 'sem' || e.target.closest('input,select,textarea')) return;
   if (e.key === 'ArrowLeft' && semana > primerL){ semana = addD(semana, -7); pintarSemana(); }
   if (e.key === 'ArrowRight' && semana < ultimoL){ semana = addD(semana, 7); pintarSemana(); }
 });
+let anchoPrevio = innerWidth;
+window.addEventListener('resize', () => { if ((anchoPrevio < ANCHO_MOVIL) !== (innerWidth < ANCHO_MOVIL) && vista === 'sem') pintarSemana(); anchoPrevio = innerWidth; });
 pintar();
 </script>
 </body>
