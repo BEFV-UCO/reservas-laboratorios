@@ -748,7 +748,17 @@ $('#t-sem').onclick = () => { vista = 'sem'; pintar(); };
 $('#t-lis').onclick = () => { vista = 'lis'; pintar(); };
 $('#ant').onclick = () => { semana = addD(semana, -7); pintarSemana(); };
 $('#sig').onclick = () => { semana = addD(semana, 7); pintarSemana(); };
-$('#hoy').onclick = () => { semana = (hoyL >= primerL && hoyL <= ultimoL) ? hoyL : primerL; pintarSemana(); };
+// «Esta semana»: siempre la semana actual, aunque se esté viendo otro curso o cuatrimestre
+$('#hoy').onclick = () => {
+  const destino = DATOS_HOY || DATOS_INI;
+  if (DATOS_SEL !== destino) {
+    DATOS = DATOS_SEL = destino;
+    primerL = lunes(dISO(DATOS.desde)); ultimoL = lunes(dISO(DATOS.hasta));
+    if (PERIODOS && PERIODOS.length) { $('#sel-curso').value = DATOS.curso; llenarCuatris(DATOS.curso, DATOS.id); }
+  }
+  semana = (hoyL >= primerL && hoyL <= ultimoL) ? hoyL : primerL;
+  pintar();
+};
 document.addEventListener('keydown', e => {
   if (vista !== 'sem' || e.target.closest('input,select,textarea')) return;
   if (e.key === 'ArrowLeft' && semana > primerL){ semana = addD(semana, -7); pintarSemana(); }
