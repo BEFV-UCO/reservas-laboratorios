@@ -64,7 +64,6 @@
     .colhead{padding:6px 2px;font-size:12px}
     .labs .sepv{display:none}
     .labs button{padding:6px 10px;font-size:13px}
-    .favcard button.area{min-width:0;flex:1 1 100%}
     .ag-caja{padding:2px 10px 8px}
     .ag-item{gap:9px;padding:8px 10px}
     .ag-h{font-size:15px;min-width:46px}
@@ -91,9 +90,6 @@
   .favcard .fila{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
   .favcard .o{font-size:12.5px;color:var(--muted);margin-top:10px}
   .favcard button{font:inherit;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 14px;cursor:pointer}
-  .favcard button.area{display:flex;flex-direction:column;align-items:flex-start;border:1.5px solid var(--navy);min-width:170px}
-  .favcard button.area b{color:var(--navy)} .favcard button.area small{color:var(--muted)}
-  .favcard button.area:hover{background:var(--accent-soft)}
   .favcard button.ok{background:var(--navy);color:#fff;border-color:var(--navy);font-weight:700}
   .favcard label{display:inline-flex;gap:6px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:6px 10px;cursor:pointer}
   .aviso{background:#fff7dc;border:1px solid #e8bc26;border-radius:10px;padding:10px 14px;margin-bottom:16px;color:#5c4700}
@@ -334,9 +330,8 @@ const nombreRes = r => r.asignatura + (r.grupo ? ' · ' + grupoTxt(r.grupo) : ''
 const tipoTxt = t => t ? '('+t+') ' : '';
 
 // ---------------------------------------------------------------------------
-// Laboratorios, áreas y favoritos («mis laboratorios»)
+// Laboratorios y favoritos («mis laboratorios»)
 // ---------------------------------------------------------------------------
-const AREAS = DATOS.areas || [];
 const CLAVE_FAV = 'reservas-labs-favoritos';
 const todosCod = () => DATOS.laboratorios.map(l => l.codigo);
 const labDe = c => DATOS.laboratorios.find(l => l.codigo === c);
@@ -345,11 +340,9 @@ function leerFav(){ try { return JSON.parse(localStorage.getItem(CLAVE_FAV) || '
 function guardarFav(v){ try { localStorage.setItem(CLAVE_FAV, JSON.stringify(v)); } catch (e) {} }
 
 let fav = leerFav();
-(() => {   // enlaces directos: #botanica, #ecologia, #fisiologia o #lab=0108LBO,0108LCO
+(() => {   // enlace directo opcional: #lab=0108LBO,0108LCO
   const h = decodeURIComponent(location.hash.slice(1));
-  const a = AREAS.find(x => x.id === h);
-  if (a) { fav = a.labs.slice(); guardarFav(fav); }
-  else if (h.startsWith('lab=')) { fav = h.slice(4).split(',').map(x => x.trim().toUpperCase()); guardarFav(fav); }
+  if (h.startsWith('lab=')) { fav = h.slice(4).split(',').map(x => x.trim().toUpperCase()); guardarFav(fav); }
 })();
 if (Array.isArray(fav)) fav = fav.filter(c => labDe(c)); else fav = null;
 if (fav && !fav.length) fav = null;
@@ -375,7 +368,7 @@ function tituloSel(labs){
   const c = labs.map(l => l.codigo);
   if (labs.length > 1 && labs.length === DATOS.laboratorios.length) return 'Todos los laboratorios';
   if (labs.length === 1) return labs[0].nombre;
-  if (fav && mismos(c, fav)) { const a = AREAS.find(x => mismos(x.labs, c)); return 'Mis laboratorios' + (a ? ' · ' + a.nombre : ''); }
+  if (fav && mismos(c, fav)) return 'Mis laboratorios';
   return labs.map(corto).join(' + ');
 }
 
@@ -409,12 +402,9 @@ function tarjetaFav(){
   const c = $('#fav-card');
   if (fav && !editandoFav) { c.innerHTML = ''; return; }
   const marcados = fav || [];
-  c.innerHTML = '<div class="favcard"><div><b>¿Cuáles son sus laboratorios?</b> La aplicación se abrirá siempre con ellos; los demás seguirán disponibles con un toque.</div>' +
-    (AREAS.length ? '<div class="fila">' + AREAS.map(a => '<button class="area" data-area="' + a.id + '"><b>' + esc(a.nombre) + '</b><small>' +
-      a.labs.map(x => esc(corto(labDe(x)))).join(' · ') + '</small></button>').join('') + '</div><div class="o">o elija laboratorios sueltos:</div>' : '') +
+  c.innerHTML = '<div class="favcard"><div><b>¿Cuáles son sus laboratorios?</b> Marque uno o varios. La aplicación se abrirá siempre con ellos; los demás seguirán disponibles con un toque.</div>' +
     '<div class="fila">' + todosCod().map(x => '<label><input type="checkbox" value="' + x + '"' + (marcados.includes(x) ? ' checked' : '') + '> ' + esc(labDe(x).nombre) + '</label>').join('') +
     '</div><div class="fila"><button class="ok">Guardar</button>' + (fav ? '<button class="cancelar">Cancelar</button>' : '<button class="cancelar">Ahora no</button>') + '</div></div>';
-  c.querySelectorAll('button.area').forEach(b => b.onclick = () => fijarFav(AREAS.find(a => a.id === b.dataset.area).labs));
   c.querySelector('button.ok').onclick = () => { const v = [...c.querySelectorAll('input:checked')].map(i => i.value); if (v.length) fijarFav(v); };
   c.querySelector('button.cancelar').onclick = () => { editandoFav = false; if (!fav) { fav = null; c.innerHTML = ''; noPreguntar = true; } pintar(); };
 }
@@ -470,7 +460,7 @@ async function cargarPeriodo(id){
   $('#cargando').textContent = 'Cargando…';
   try {
     const d = await (await fetch(p.url, {cache: 'no-cache'})).json();
-    DATOS = Object.assign(d, {periodos: PERIODOS, ics: ICS, areas: AREAS, pwa: DATOS.pwa});
+    DATOS = Object.assign(d, {periodos: PERIODOS, ics: ICS, pwa: DATOS.pwa});
     primerL = lunes(dISO(DATOS.desde)); ultimoL = lunes(dISO(DATOS.hasta));
     semana = (hoyL >= primerL && hoyL <= ultimoL) ? hoyL : primerL;
       pintar(); $('#cargando').textContent = '';
@@ -736,7 +726,7 @@ function pintarLista(){
 
 // ---------------------------------------------------------------------------
 function pintar(){
-  if (!fav && !noPreguntar && DATOS.areas) editandoFav = true;   // primera visita: preguntar
+  if (!fav && !noPreguntar) editandoFav = true;   // primera visita: preguntar
   if (vista === 'hoy' && !hoyEnPeriodo()) vista = 'sem';
   cabecera(); tarjetaFav(); avisoDatos(); panelIcs();
   cambios(vista === 'hoy' ? ((fav || []).length ? fav.map(labDe) : DATOS.laboratorios) : selLabs());

@@ -40,22 +40,6 @@ PERIODOS_DIR.mkdir(exist_ok=True)
 R.carpeta_resultados = lambda: DATOS  # historial y colores se guardan en el repositorio
 
 
-def leer_areas(labs):
-    """[areas] de reservas_sra.ini -> [{"id", "nombre", "labs": [códigos]}] (solo laboratorios existentes)."""
-    import configparser
-    cp = configparser.ConfigParser(inline_comment_prefixes=(";",))
-    cp.optionxform = str
-    cp.read(RAIZ / "reservas_sra.ini", encoding="utf-8")
-    areas = []
-    if cp.has_section("areas"):
-        for ident, valor in cp.items("areas"):
-            nombre, _, codigos = valor.partition(":")
-            cods = [c.strip().upper() for c in codigos.split(",") if c.strip().upper() in labs]
-            if cods:
-                areas.append({"id": ident.strip().lower(), "nombre": nombre.strip(), "labs": cods})
-    return areas
-
-
 def nombre_corto(nombre):
     return nombre.replace("Laboratorio de ", "").replace("Laboratorio ", "")
 
@@ -303,7 +287,6 @@ def main():
         ultimo = max(instantaneas)
         pagina_por_defecto = dict(datos_pagina(instantaneas[ultimo], labs, False, registro, hoy), periodos=periodos, ics=ics)
     pagina_por_defecto["pwa"] = True
-    pagina_por_defecto["areas"] = leer_areas(labs)
     pagina = R.generar_pagina(pagina_por_defecto, R.logo_data_uri(), servidor=False)
     pagina = pagina.replace("<title>Reservas de laboratorios · SRA</title>",
                             "<title>Reservas de laboratorios · Dpto. Botánica, Ecología y Fisiología Vegetal · UCO</title>"
