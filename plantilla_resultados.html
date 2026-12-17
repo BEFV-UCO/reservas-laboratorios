@@ -36,6 +36,10 @@
   .periodo[hidden]{display:none}
   #sub{margin:0 0 14px}
   .solo-imp{display:none}
+  .cuatris{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+  .nav .cuatris button{border:none;border-radius:0;padding:6px 14px;font-weight:600;color:var(--muted)}
+  .nav .cuatris button + button{border-left:1px solid var(--line)}
+  .nav .cuatris button.on{background:var(--navy);color:#fff}
   .menu-imp{position:relative}
   .menu-imp summary{list-style:none;font:inherit;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;padding:6px 12px;cursor:pointer;user-select:none}
   .menu-imp summary::-webkit-details-marker{display:none}
@@ -239,7 +243,6 @@
   <div class="solo-imp" id="tit-imp"></div>
   <div class="periodo" id="periodo" hidden>
     <label>Curso <select id="sel-curso"></select></label>
-    <label>Cuatrimestre <select id="sel-cuatri"></select></label>
     <span id="cargando"></span>
   </div>
   <div class="sub" id="sub"></div>
@@ -255,13 +258,13 @@
       <details class="menu-imp" id="menu-imp"><summary>🖨️ Imprimir ▾</summary><div>
         <button onclick="imprimir('prep')">📋 Hoja de preparación de la semana<small>Para marcar lo preparado y recogido</small></button>
         <button onclick="imprimir('semana')">Esta semana<small>Calendario de la semana que se está viendo</small></button>
-        <button onclick="imprimir('todo')">Todo el cuatrimestre<small>Una semana por página</small></button>
+        <button onclick="imprimir('todo')">Todo el cuatrimestre<small>El cuatrimestre de esta semana, una semana por página</small></button>
       </div></details>
     </div>
     <div id="grid"></div>
   </section>
   <section id="v-lis" hidden>
-    <div class="nav"><span class="esp"></span><button onclick="window.print()">🖨️ Imprimir</button></div>
+    <div class="nav"><span class="cuatris" id="cuatris"></span><span class="esp"></span><button onclick="window.print()">🖨️ Imprimir</button></div>
     <div id="lista"></div>
   </section>
   <div class="pie" id="pie"></div>
@@ -377,7 +380,7 @@ let semana = (hoyL >= primerL && hoyL <= ultimoL) ? hoyL : primerL;
 const hoyEnPeriodo = () => HOY >= dISO(DATOS.desde) && HOY <= dISO(DATOS.hasta);
 const DATOS_INI = DATOS;                         // periodo con el que se abre la página
 const DATOS_HOY = hoyEnPeriodo() ? DATOS : null;   // cuatrimestre que contiene el día de hoy
-let DATOS_SEL = DATOS;                           // periodo elegido para «Semana» y «Cuatrimestre»
+let DATOS_SEL = DATOS;                           // curso elegido para «Semana» y «Cuatrimestre» (cuatrimestres unidos)
 let vista = DATOS_HOY ? 'hoy' : 'sem';
 const ANCHO_MOVIL = 700;
 const tipoLargo = t => ({P: 'Prácticas', T: 'Teoría', S: 'Seminario', E: 'Examen'})[t] || (t ? '(' + t + ')' : '');
@@ -458,33 +461,66 @@ function panelIcs(){
     '<li>El calendario se actualiza solo. Outlook y Thunderbird pueden tardar unas horas en reflejar los cambios; esta página siempre tiene los datos más recientes.</li></ol>';
 }
 
-// Selección de curso académico y cuatrimestre (versión web)
+// Selección de curso académico (versión web). Se cargan y unen sus dos cuatrimestres;
+// el cuatrimestre se deduce de la semana que se está viendo.
+const PARTES = {};                               // cuatrimestres ya descargados, por id
+const conExtras = d => Object.assign(d, {periodos: PERIODOS, ics: ICS, pwa: DATOS_INI.pwa});
+function unir(curso, partes){
+  partes = partes.filter(Boolean).sort((a, b) => a.n - b.n);
+  if (partes.length === 1 && !PERIODOS) return partes[0];
+  const labs = new Map();
+  partes.forEach(p => p.laboratorios.forEach(l => {
+    if (!labs.has(l.codigo)) labs.set(l.codigo, {...l, reservas: [], festivos: [], eliminadas: [], consulta_anterior: null, _vistas: new Set(), _fest: new Set()});
+    const u = labs.get(l.codigo);
+    l.reservas.forEach(r => { const k = [r.fecha, r.ini, r.fin, r.asignatura, r.grupo].join('|'); if (!u._vistas.has(k)) { u._vistas.add(k); u.reservas.push(r); } });
+    (l.festivos || []).forEach(f => { if (!u._fest.has(f.fecha)) { u._fest.add(f.fecha); u.festivos.push(f); } });
+    u.eliminadas.push(...(l.eliminadas || []));
+    u.consulta_anterior = u.consulta_anterior || l.consulta_anterior || null;
+  }));
+  const vivo = partes.find(p => p.cambios_dias);
+  return conExtras({
+    id: 'curso-' + curso, curso, etiqueta: 'Curso ' + curso, partes,
+    desde: partes.map(p => p.desde).sort()[0], hasta: partes.map(p => p.hasta).sort().pop(),
+    generado: partes.map(p => p.generado).sort().pop(),
+    cambios_dias: vivo ? vivo.cambios_dias : undefined,
+    colores: Object.assign({}, ...partes.map(p => p.colores || {})),
+    laboratorios: [...labs.values()].map(l => { const {_vistas, _fest, ...x} = l; x.reservas.sort((a, b) => a.fecha.localeCompare(b.fecha) || a.ini.localeCompare(b.ini)); return x; }),
+  });
+}
+// Cuatrimestre (1 o 2) al que pertenece la semana del lunes L: septiembre–enero 1.º, febrero–agosto 2.º
+const cuatriDe = L => { const x = addD(L, 2), m = x.getMonth() + 1;
+  return (m >= 9 || m === 1 || (m === 8 && x.getDate() > 15)) ? 1 : 2; };   // finales de agosto: inicio del 1.º
+function parteDe(L){
+  const ps = DATOS_SEL.partes; if (!ps) return DATOS_SEL;
+  return ps.find(p => p.n === cuatriDe(L)) || ps[0];
+}
 function iniciarSelectores(){
   if (!PERIODOS || !PERIODOS.length) return;
+  PARTES[DATOS_INI.id] = conExtras(DATOS_INI);
   const cursos = [...new Set(PERIODOS.map(p => p.curso))].sort().reverse();
   $('#sel-curso').innerHTML = cursos.map(c => '<option value="' + c + '">' + c + (PERIODOS.some(p => p.curso === c && p.actual) ? ' (actual)' : '') + '</option>').join('');
-  $('#sel-curso').value = DATOS.curso;
-  llenarCuatris(DATOS.curso, DATOS.id);
-  $('#sel-curso').onchange = () => { llenarCuatris($('#sel-curso').value); cargarPeriodo($('#sel-cuatri').value); };
-  $('#sel-cuatri').onchange = () => cargarPeriodo($('#sel-cuatri').value);
+  $('#sel-curso').value = DATOS_INI.curso;
+  $('#sel-curso').onchange = () => cargarCurso($('#sel-curso').value);
+  DATOS_SEL = unir(DATOS_INI.curso, [PARTES[DATOS_INI.id]]);
+  cargarCurso(DATOS_INI.curso, true);   // completa el curso con el otro cuatrimestre, sin mover la semana
 }
-function llenarCuatris(curso, idSel){
-  const ps = PERIODOS.filter(p => p.curso === curso).sort((a, b) => a.n - b.n);
-  $('#sel-cuatri').innerHTML = ps.map(p => '<option value="' + p.id + '">' + esc(p.nombre) + (p.actual ? ' · en curso' : '') + '</option>').join('');
-  $('#sel-cuatri').value = idSel && ps.some(p => p.id === idSel) ? idSel : (ps.find(p => p.actual) || ps[0]).id;
-}
-async function cargarPeriodo(id){
-  const p = PERIODOS.find(x => x.id === id);
-  if (!p || p.id === DATOS.id) return;
+async function cargarCurso(curso, mantenerSemana){
+  const ps = PERIODOS.filter(p => p.curso === curso);
   $('#cargando').textContent = 'Cargando…';
   try {
-    const d = await (await fetch(p.url, {cache: 'no-cache'})).json();
-    DATOS = DATOS_SEL = Object.assign(d, {periodos: PERIODOS, ics: ICS, pwa: DATOS.pwa});
-    primerL = lunes(dISO(DATOS.desde)); ultimoL = lunes(dISO(DATOS.hasta));
-    semana = (hoyL >= primerL && hoyL <= ultimoL) ? hoyL : primerL;
-      pintar(); $('#cargando').textContent = '';
+    await Promise.all(ps.filter(p => !PARTES[p.id]).map(async p => { PARTES[p.id] = conExtras(await (await fetch(p.url, {cache: 'no-cache'})).json()); }));
+    DATOS_SEL = unir(curso, ps.map(p => PARTES[p.id]));
+    primerL = lunes(dISO(DATOS_SEL.desde)); ultimoL = lunes(dISO(DATOS_SEL.hasta));
+    if (!mantenerSemana || semana < primerL || semana > ultimoL) {
+      const nPrev = cuatriDe(semana);   // al cambiar de curso se mantiene el mismo cuatrimestre
+      if (hoyL >= primerL && hoyL <= ultimoL) semana = hoyL;
+      else { semana = primerL; for (let L = new Date(primerL); L <= ultimoL; L = addD(L, 7)) if (cuatriDe(L) === nPrev) { semana = L; break; } }
+    }
+    $('#sel-curso').value = curso;
+    $('#cargando').textContent = '';
+    pintar();
   } catch (e) {
-    $('#cargando').textContent = 'No se pudo cargar ese periodo.';
+    $('#cargando').textContent = 'No se pudo cargar ese curso.';
   }
 }
 
@@ -694,8 +730,11 @@ function prepararImpresion(){
   if (modoImpresion === 'prep') { cont.appendChild(hojaPreparacion(semana, labs)); return; }
   // Hasta dos laboratorios en la misma página; con más, una página por laboratorio
   const grupos = labs.length <= 2 ? [labs] : labs.map(l => [l]);
+  // «Todo el cuatrimestre»: las semanas del curso que pertenecen al cuatrimestre de la semana que se está viendo
+  const nC = DATOS_SEL.partes ? cuatriDe(semana) : 0;
   const ini = modoImpresion === 'semana' ? semana : primerL, finI = modoImpresion === 'semana' ? semana : ultimoL;
   for (let L = new Date(ini); L <= finI; L = addD(L, 7)){
+    if (modoImpresion !== 'semana' && nC && cuatriDe(L) !== nC) continue;
     grupos.forEach(g => {
       const pag = document.createElement('section'); pag.className = 'pagina';
       pag.appendChild(cabeceraPagina(esc(tituloSel(g)) + ' · ' + tituloSemana(L)));
@@ -735,11 +774,26 @@ function pintarLista(){
 function pintar(){
   if (!fav && !noPreguntar) editandoFav = true;   // primera visita: preguntar
   // «Hoy» usa siempre el cuatrimestre en curso; «Semana» y «Cuatrimestre», el periodo elegido en los desplegables
-  DATOS = vista === 'hoy' ? (DATOS_HOY || DATOS_INI) : DATOS_SEL;
+  DATOS = vista === 'hoy' ? (DATOS_HOY || DATOS_INI) : vista === 'lis' ? parteDe(semana) : DATOS_SEL;
   cabecera(); tarjetaFav(); avisoDatos(); panelIcs();
   cambios(selLabs());
   ['hoy', 'sem', 'lis'].forEach(v => { $('#t-' + v).className = vista === v ? 'on' : ''; $('#v-' + v).hidden = vista !== v; });
   if (vista === 'hoy') pintarHoy(); else if (vista === 'sem') pintarSemana(); else pintarLista();
+  botonesCuatri();
+}
+// Botones «1.er / 2.º cuatrimestre» de la pestaña «Cuatrimestre»
+function botonesCuatri(){
+  const c = $('#cuatris'), ps = DATOS_SEL.partes;
+  if (!ps || ps.length < 2) { c.innerHTML = ''; c.hidden = true; return; }
+  c.hidden = false;
+  const n = parteDe(semana).n;
+  c.innerHTML = ps.map(p => '<button data-n="' + p.n + '" class="' + (p.n === n ? 'on' : '') + '">' + (p.n === 1 ? '1.er' : '2.º') + ' cuatrimestre</button>').join('');
+  c.querySelectorAll('button').forEach(b => b.onclick = () => {
+    const p = ps.find(x => x.n === +b.dataset.n); if (p.n === n) return;
+    const i = lunes(dISO(p.desde)), f = lunes(dISO(p.hasta));
+    semana = (hoyL >= i && hoyL <= f && cuatriDe(hoyL) === p.n) ? hoyL : (cuatriDe(i) === p.n ? i : addD(i, 7));
+    pintar();
+  });
 }
 
 iniciarSelectores();
@@ -750,12 +804,8 @@ $('#ant').onclick = () => { semana = addD(semana, -7); pintarSemana(); };
 $('#sig').onclick = () => { semana = addD(semana, 7); pintarSemana(); };
 // «Esta semana»: siempre la semana actual, aunque se esté viendo otro curso o cuatrimestre
 $('#hoy').onclick = () => {
-  const destino = DATOS_HOY || DATOS_INI;
-  if (DATOS_SEL !== destino) {
-    DATOS = DATOS_SEL = destino;
-    primerL = lunes(dISO(DATOS.desde)); ultimoL = lunes(dISO(DATOS.hasta));
-    if (PERIODOS && PERIODOS.length) { $('#sel-curso').value = DATOS.curso; llenarCuatris(DATOS.curso, DATOS.id); }
-  }
+  const destino = (DATOS_HOY || DATOS_INI).curso;
+  if (PERIODOS && PERIODOS.length && DATOS_SEL.curso !== destino) { cargarCurso(destino); return; }
   semana = (hoyL >= primerL && hoyL <= ultimoL) ? hoyL : primerL;
   pintar();
 };
