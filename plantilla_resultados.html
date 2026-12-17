@@ -740,14 +740,24 @@ function pintar(){
   if (vista === 'hoy' && !hoyEnPeriodo()) vista = 'sem';
   cabecera(); tarjetaFav(); avisoDatos(); panelIcs();
   cambios(vista === 'hoy' ? ((fav || []).length ? fav.map(labDe) : DATOS.laboratorios) : selLabs());
-  $('#t-hoy').hidden = !hoyEnPeriodo();
-  if (vista === 'hoy' && !hoyEnPeriodo()) vista = 'sem';
+  $('#t-hoy').hidden = !DATOS_HOY;   // visible en cualquier periodo: lleva al cuatrimestre en curso
   ['hoy', 'sem', 'lis'].forEach(v => { $('#t-' + v).className = vista === v ? 'on' : ''; $('#v-' + v).hidden = vista !== v; });
   if (vista === 'hoy') pintarHoy(); else if (vista === 'sem') pintarSemana(); else pintarLista();
 }
 
+// Datos del cuatrimestre que contiene el día de hoy (para la pestaña «Hoy» desde cualquier periodo)
+const DATOS_HOY = hoyEnPeriodo() ? DATOS : null;
 iniciarSelectores();
-$('#t-hoy').onclick = () => { vista = 'hoy'; pintar(); };
+$('#t-hoy').onclick = () => {
+  vista = 'hoy';
+  if (DATOS_HOY && DATOS !== DATOS_HOY) {
+    DATOS = DATOS_HOY;
+    primerL = lunes(dISO(DATOS.desde)); ultimoL = lunes(dISO(DATOS.hasta));
+    semana = (hoyL >= primerL && hoyL <= ultimoL) ? hoyL : primerL;
+    $('#sel-curso').value = DATOS.curso; llenarCuatris(DATOS.curso, DATOS.id);
+  }
+  pintar();
+};
 $('#t-sem').onclick = () => { vista = 'sem'; pintar(); };
 $('#t-lis').onclick = () => { vista = 'lis'; pintar(); };
 $('#ant').onclick = () => { semana = addD(semana, -7); pintarSemana(); };
