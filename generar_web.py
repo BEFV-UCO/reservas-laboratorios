@@ -17,6 +17,7 @@ Uso:  python generar_web.py            (la ejecuta GitHub Actions cada noche)
 import datetime as dt
 import hashlib
 import json
+import shutil
 import sys
 from pathlib import Path
 
@@ -27,6 +28,7 @@ import reservas_sra as R  # noqa: E402
 DATOS = RAIZ / "data"
 PERIODOS_DIR = DATOS / "periodos"
 SITIO = RAIZ / "sitio"
+PWA = RAIZ / "pwa"   # icono, manifiesto y service worker para instalarla como aplicación
 CURSOS_ATRAS = 5              # cursos anteriores al actual que se ofrecen en los desplegables
 CONSULTAS_SIMULTANEAS_ANTIGUOS = 6  # solo para la descarga única de cursos pasados
 DIAS_CAMBIOS = 7
@@ -211,6 +213,21 @@ def datos_pagina(inst, labs, vivo, registro, hoy):
     return d
 
 
+CABECERA_PWA = """
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#221d51">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Reservas labs">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<script>
+  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); window.__pwaPrompt = e; document.dispatchEvent(new Event('pwa-instalable')); });
+  if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+</script>"""
+
+
 def main():
     from zoneinfo import ZoneInfo
     ahora = dt.datetime.now(ZoneInfo(TZ))
@@ -264,9 +281,17 @@ def main():
     if pagina_por_defecto is None:  # (solo si el cuatrimestre en curso nunca se pudo descargar)
         ultimo = max(instantaneas)
         pagina_por_defecto = dict(datos_pagina(instantaneas[ultimo], labs, False, registro, hoy), periodos=periodos, ics=ics)
+    pagina_por_defecto["pwa"] = True
     pagina = R.generar_pagina(pagina_por_defecto, R.logo_data_uri(), servidor=False)
     pagina = pagina.replace("<title>Reservas de laboratorios · SRA</title>",
-                            "<title>Reservas de laboratorios · Dpto. Botánica, Ecología y Fisiología Vegetal · UCO</title>")
+                            "<title>Reservas de laboratorios · Dpto. Botánica, Ecología y Fisiología Vegetal · UCO</title>"
+                            + CABECERA_PWA)
+    # Aplicación instalable (PWA): icono, manifiesto y service worker
+    for f in PWA.iterdir():
+        if f.suffix in (".png", ".svg", ".webmanifest"):
+            shutil.copy(f, SITIO / f.name)
+    (SITIO / "sw.js").write_text((PWA / "sw.js").read_text(encoding="utf-8")
+                                 .replace("__VERSION__", ahora.strftime("%Y%m%d%H%M")), encoding="utf-8")
     (SITIO / "index.html").write_text(pagina, encoding="utf-8")
 
     # Calendarios: cuatrimestre anterior, en curso y siguiente (si están guardados)

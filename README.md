@@ -11,7 +11,10 @@ pública de ocupación. Se actualiza **cada noche a las 23:59** (hora de Córdob
   (el curso actual y los 5 anteriores). Por defecto se muestra el cuatrimestre en curso.
 - Cambios detectados en los últimos 7 días (reservas nuevas y anuladas).
 - Impresión de la semana o de todo el periodo (una semana por página).
-- Calendarios para suscribirse desde Outlook (botón «Suscribirse al calendario»):
+- **Se puede instalar como aplicación** en el móvil (Android e iPhone) y en el ordenador
+  (botón «Instalar app»; instrucciones directas en
+  https://befv-uco.github.io/reservas-laboratorios/#instalar). Sin conexión muestra los últimos datos.
+- Calendarios para suscribirse desde Outlook o Thunderbird (botón «Suscribirse al calendario»):
   - `calendarios/0108LBO.ics` · Laboratorio de Botánica
   - `calendarios/0108LCO.ics` · Laboratorio de Botánica 2
   - `calendarios/0108LEC.ics` · Laboratorio de Ecología
@@ -42,5 +45,6 @@ pública de ocupación. Se actualiza **cada noche a las 23:59** (hora de Córdob
 | `reservas_sra.py` | Lectura del SRA y páginas; también es la aplicación de escritorio (`Reservas SRA.exe`) |
 | `plantilla_*.html`, `logo_oficial.png` | Diseño (identidad visual UCO, Manual de Identidad 2020) |
 | `reservas_sra.ini` | Laboratorios |
+| `pwa/` | Icono, manifiesto y *service worker* de la aplicación instalable |
 | `data/` | Cuatrimestres guardados, historial y registro de cambios (lo actualiza GitHub) |
 | `.github/workflows/actualizar.yml` | Programación diaria y publicación en GitHub Pages |

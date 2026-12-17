@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Icono de la app «Reservas de laboratorios» (diseño propio con los colores corporativos UCO).
+       Fondo a sangre para que sirva también como icono «maskable» (contenido dentro del círculo central). -->
+  <rect width="512" height="512" fill="#221d51"/>
+  <rect x="116" y="146" width="280" height="240" rx="30" fill="#ffffff"/>
+  <path d="M116 176a30 30 0 0 1 30-30h220a30 30 0 0 1 30 30v40H116z" fill="#911f30"/>
+  <rect x="172" y="116" width="26" height="64" rx="13" fill="#ffffff" stroke="#221d51" stroke-width="9"/>
+  <rect x="314" y="116" width="26" height="64" rx="13" fill="#ffffff" stroke="#221d51" stroke-width="9"/>
+  <rect x="146" y="232" width="44.5" height="38" rx="8" fill="#d7d5e6"/><rect x="204.5" y="232" width="44.5" height="38" rx="8" fill="#d7d5e6"/><rect x="263" y="232" width="44.5" height="38" rx="8" fill="#e8bc26"/><rect x="321.5" y="232" width="44.5" height="38" rx="8" fill="#d7d5e6"/><rect x="146" y="282" width="44.5" height="38" rx="8" fill="#d7d5e6"/><rect x="204.5" y="282" width="44.5" height="38" rx="8" fill="#d7d5e6"/><rect x="263" y="282" width="44.5" height="38" rx="8" fill="#d7d5e6"/><rect x="321.5" y="282" width="44.5" height="38" rx="8" fill="#d7d5e6"/><rect x="146" y="332" width="44.5" height="38" rx="8" fill="#d7d5e6"/><rect x="204.5" y="332" width="44.5" height="38" rx="8" fill="#d7d5e6"/>
+</svg>

@@ -38,6 +38,32 @@
   .panel-ics button{font:inherit;font-size:13px;border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 12px;cursor:pointer}
   .panel-ics button:hover{border-color:var(--navy);color:var(--navy)}
   .panel-ics ol{margin:6px 0 0;padding-left:20px;color:var(--muted)}
+  .marca-in .nueva + .nueva{margin-left:2px}
+  .panel-app .sos{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;margin:10px 0 4px}
+  .panel-app .so{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fafafc}
+  .panel-app .so.tuyo{border-color:var(--navy);background:var(--accent-soft)}
+  .panel-app .so h4{margin:0 0 4px;font-size:14px;color:var(--navy)}
+  .panel-app .so h4 small{font-weight:600;color:var(--red);margin-left:6px}
+  .panel-app .so ol{margin:0;padding-left:18px;color:var(--ink)}
+  @media (max-width:700px){
+    .marca-in{flex-wrap:wrap;gap:10px 14px;padding:10px 14px}
+    .marca .logo-uco{--h:46px}
+    .marca .esp{flex-basis:100%;height:0}
+    .marca-in .nueva{font-size:12.5px;padding:7px 11px}
+    .panel-ics{padding:12px 14px}
+    header.cab{padding:12px 14px 0} main{padding:14px}
+    .marca .sep{display:none}
+    .periodo{gap:8px 12px}
+    .periodo label{display:flex;align-items:center;max-width:100%}
+    .periodo select{max-width:calc(100vw - 130px);min-width:0}
+    .nav{flex-wrap:wrap;gap:6px}
+    .nav .titulo{flex:1 1 100%;order:-1;min-width:0;text-align:left;margin:0 0 2px}
+    .nav .esp{display:none}
+    .grid{font-size:12px}
+    .res{padding:3px 4px;font-size:11px}
+    .colhead{padding:6px 2px;font-size:12px}
+  }
+  .panel-app .instalar{font:inherit;font-weight:700;background:var(--navy);color:#fff;border:none;border-radius:10px;padding:9px 16px;cursor:pointer}
   header.cab{background:var(--panel);border-bottom:1px solid var(--line);padding:16px 24px 0}
   .cab-in{max-width:1200px}
   h1{font-family:"Palatino Linotype",Palatino,"Book Antiqua","URW Palladio L",serif;font-size:24px;margin:0 0 2px;font-weight:700;color:var(--navy)}
@@ -66,7 +92,7 @@
   .dia{position:relative;border-right:1px solid var(--line2)}
   .dia:last-child{border-right:none}
   .dia.festivo{background:repeating-linear-gradient(135deg,#f3f4f2,#f3f4f2 6px,#eceeeb 6px,#eceeeb 12px)}
-  .dia .fest{position:absolute;top:8px;left:6px;right:6px;text-align:center;font-size:12px;color:var(--muted);font-style:italic}
+  .dia .fest{position:absolute;top:8px;left:6px;right:6px;text-align:center;font-size:12px;color:var(--muted);font-style:italic;overflow:hidden;overflow-wrap:anywhere;hyphens:auto}
   .linea{position:absolute;left:0;right:0;border-top:1px solid var(--line2)}
   .linea.h{border-top-color:var(--line)}
   .res{position:absolute;border-radius:6px;padding:4px 6px;font-size:12px;line-height:1.25;overflow:hidden;border-left:3px solid rgba(0,0,0,.25)}
@@ -97,7 +123,7 @@
     .pagina .colhead{padding:5px 4px}
     .pagina .res{font-size:10.5px;padding:3px 5px}
     .pagina .vacia{padding:10px}
-    header .labs,.tabs,.nav button,.cambios,.nueva,.panel-ics{display:none !important}
+    header .labs,.tabs,.nav button,.cambios,.nueva,.panel-ics,.panel-app{display:none !important}
     .logo-uco{--h:36px}
     body{background:#fff} main{padding:8px 0} .grid,table{border-color:#bbb}
   }
@@ -114,12 +140,14 @@
     <div class="sep"></div>
     <div><div class="app">Reservas de laboratorios</div><div class="dept">Departamento de Botánica, Ecología y Fisiología Vegetal</div></div>
     <span class="esp"></span>
+    <button class="nueva" id="b-app" hidden>📱 Instalar app</button>
     <button class="nueva" id="b-ics" hidden>📅 Suscribirse al calendario</button>
     <a class="nueva" id="nueva" href="/" hidden>← Nueva consulta</a>
   </div>
   <div class="franja"><i style="flex:6;background:var(--navy)"></i><i style="flex:3;background:var(--red)"></i><i style="flex:1.5;background:var(--yellow)"></i></div>
 </div>
 <div class="panel-ics" id="panel-ics" hidden></div>
+<div class="panel-ics panel-app" id="panel-app" hidden></div>
 <header class="cab"><div class="cab-in">
   <h1 id="titulo"></h1>
   <div class="sub" id="sub"></div>
@@ -159,9 +187,46 @@
 let DATOS = __DATOS__;
 const PERIODOS = DATOS.periodos || null, ICS = DATOS.ics || null;
 const SERVIDOR = __SERVIDOR__;
+function alternarPanel(id){
+  ['panel-ics', 'panel-app'].forEach(x => { const p = document.getElementById(x); p.hidden = x === id ? !p.hidden : true; });
+}
 if (DATOS.ics) {
   const b = document.getElementById('b-ics'); b.hidden = false;
-  b.onclick = () => { const p = document.getElementById('panel-ics'); p.hidden = !p.hidden; };
+  b.onclick = () => alternarPanel('panel-ics');
+}
+
+// Instalación como aplicación (solo en la versión web)
+function sistema(){
+  const ua = navigator.userAgent;
+  if (/iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) return 'ios';
+  if (/Android/.test(ua)) return 'android';
+  return 'pc';
+}
+const instalada = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+function panelApp(){
+  const p = document.getElementById('panel-app'), mio = sistema();
+  const enlace = new URL('#instalar', location.href.split('#')[0]).href;
+  const bloques = {
+    android: ['Android (móvil o tableta)', ['Abra esta página en <b>Chrome</b>.', 'Menú <b>⋮</b> (arriba a la derecha) → <b>«Instalar aplicación»</b> o <b>«Añadir a pantalla de inicio»</b>.', 'Confirme. El icono aparecerá con el resto de sus aplicaciones.']],
+    ios: ['iPhone o iPad', ['Abra esta página en <b>Safari</b>.', 'Pulse el botón <b>Compartir</b> (cuadrado con una flecha hacia arriba).', 'Elija <b>«Añadir a pantalla de inicio»</b> y pulse <b>«Añadir»</b>.']],
+    pc: ['Ordenador (Windows, Mac o Linux)', ['<b>Chrome o Edge:</b> pulse el icono de instalar que aparece a la derecha de la barra de direcciones, o en el menú <b>⋯ / ⋮</b> busque <b>«Instalar…»</b> (en Edge, dentro de <b>«Aplicaciones»</b>).', '<b>Safari (Mac):</b> menú <b>Archivo → «Añadir al Dock»</b>.', '<b>Firefox</b> no permite instalarla: use Chrome, Edge o Safari.']]
+  };
+  const orden = [mio, ...['android', 'ios', 'pc'].filter(x => x !== mio)];
+  p.innerHTML = '<div><b>Instale «Reservas labs» como una aplicación</b> para abrirla desde su icono, a pantalla completa. ' +
+    'Muestra los mismos datos que esta web y, sin conexión, los últimos que se descargaron.</div>' +
+    (window.__pwaPrompt ? '<div class="fila"><button class="instalar" id="instalar-ya">Instalar ahora</button></div>' : '') +
+    '<div class="sos">' + orden.map(k => '<div class="so' + (k === mio ? ' tuyo' : '') + '"><h4>' + bloques[k][0] + (k === mio ? '<small>su dispositivo</small>' : '') +
+      '</h4><ol>' + bloques[k][1].map(t => '<li>' + t + '</li>').join('') + '</ol></div>').join('') + '</div>' +
+    '<div class="fila"><span>Enlace para compartir estas instrucciones:</span><input readonly value="' + esc(enlace) + '" onclick="this.select()">' +
+    '<button onclick="navigator.clipboard.writeText(\'' + enlace + '\').then(()=>{this.textContent=\'✓ Copiado\'})">Copiar enlace</button></div>';
+  const b = document.getElementById('instalar-ya');
+  if (b) b.onclick = async () => { window.__pwaPrompt.prompt(); const r = await window.__pwaPrompt.userChoice; window.__pwaPrompt = null; if (r.outcome === 'accepted') p.hidden = true; else panelApp(); };
+}
+if (DATOS.pwa && !instalada()) {
+  const b = document.getElementById('b-app'); b.hidden = false;
+  b.onclick = () => { panelApp(); alternarPanel('panel-app'); };
+  document.addEventListener('pwa-instalable', () => { if (!document.getElementById('panel-app').hidden) panelApp(); });
+  if (location.hash === '#instalar') document.addEventListener('DOMContentLoaded', () => { panelApp(); alternarPanel('panel-app'); });
 }
 if (SERVIDOR && location.protocol.startsWith('http')) {
   document.getElementById('nueva').hidden = false;
