@@ -32,6 +32,18 @@
   .periodo select{font:inherit;font-weight:600;font-size:14px;color:var(--navy);margin-left:6px;padding:6px 30px 6px 10px;border:1.5px solid var(--line);border-radius:8px;background:#fff;cursor:pointer}
   .periodo select:focus{outline:none;border-color:var(--navy)}
   #cargando{font-weight:400}
+  main .periodo{margin:0 0 4px}
+  .periodo[hidden]{display:none}
+  #sub{margin:0 0 14px}
+  .solo-imp{display:none}
+  .menu-imp{position:relative}
+  .menu-imp summary{list-style:none;font:inherit;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;padding:6px 12px;cursor:pointer;user-select:none}
+  .menu-imp summary::-webkit-details-marker{display:none}
+  .menu-imp[open] summary{border-color:var(--navy)}
+  .menu-imp > div{position:absolute;right:0;top:calc(100% + 4px);z-index:20;background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.12);padding:6px;min-width:280px;display:flex;flex-direction:column;gap:2px}
+  .menu-imp > div button{border:none;text-align:left;padding:8px 10px;border-radius:6px;font-weight:600}
+  .menu-imp > div button:hover{background:var(--accent-soft)}
+  .menu-imp > div button small{display:block;font-weight:400;color:var(--muted);font-size:12px}
   .panel-ics{background:#fff;border-bottom:1px solid var(--line);padding:14px 24px;font-size:13.5px}
   .panel-ics .fila{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0}
   .panel-ics input{font:inherit;font-size:13px;flex:1;min-width:280px;max-width:640px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;color:var(--ink);background:#fafafc}
@@ -63,7 +75,11 @@
     .res{padding:3px 4px;font-size:11px}
     .colhead{padding:6px 2px;font-size:12px}
     .labs .sepv{display:none}
+    header .labs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;margin-right:-14px;padding-right:14px;scrollbar-width:none}
+    header .labs::-webkit-scrollbar{display:none}
+    header .labs button,header .labs .cambiar-fav{flex:none;white-space:nowrap}
     .labs button{padding:6px 10px;font-size:13px}
+    .menu-imp > div{left:0;right:auto}
     .ag-caja{padding:2px 10px 8px}
     .ag-item{gap:9px;padding:8px 10px}
     .ag-h{font-size:15px;min-width:46px}
@@ -74,7 +90,7 @@
   .cab-in{max-width:1200px}
   h1{font-family:"Palatino Linotype",Palatino,"Book Antiqua","URW Palladio L",serif;font-size:24px;margin:0 0 2px;font-weight:700;color:var(--navy)}
   .sub{color:var(--muted);font-size:13px}
-  .labs{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 0}
+  .labs{display:flex;gap:6px;flex-wrap:wrap;margin:0}
   .labs button,.tabs button,.nav button{font:inherit;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;padding:6px 12px;cursor:pointer}
   .labs button.on{background:var(--accent);border-color:var(--accent);color:#fff}
   .labs button{font-weight:600}
@@ -112,9 +128,6 @@
   .ag-fin{font-size:11px;color:var(--muted);white-space:nowrap}
   .ag-fest,.ag-vacio{color:var(--muted);font-style:italic;padding:4px 2px}
   .ag-sig{margin:12px 2px 4px;padding:10px 12px;background:var(--accent-soft);border-radius:10px;font-size:13.5px}
-  .ag-otros{margin-top:18px}
-  .ag-otros summary{cursor:pointer;font-weight:700;color:var(--navy);font-size:15px;padding:10px 4px;list-style-position:inside}
-  .ag-otros summary small{font-weight:400;color:var(--muted);font-size:12.5px}
   /* Vista semanal con varios laboratorios */
   .subhead{font-size:11px;font-weight:600;padding:3px 2px;border-bottom:1px solid var(--line);text-align:center;color:var(--navy);background:#f6f5fa;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-right:1px dashed var(--line2)}
   .subhead.fin{border-right:1px solid var(--line)}
@@ -186,8 +199,8 @@
     .tprep .caja{display:inline-block;width:13px;height:13px;border:1.5px solid #333;border-radius:2px}
     .tprep th.obs,.tprep td.obs{width:30%}
     .tprep tr{break-inside:avoid}
-    header .labs,.tabs,.nav button,.cambios,.nueva,.panel-ics,.panel-app,.favcard,.ag-cab a{display:none !important}
-    .ag-otros:not([open]){display:none}
+    .solo-imp{display:block;font-family:"Palatino Linotype",Palatino,"Book Antiqua",serif;font-weight:700;font-size:18px;color:var(--navy);margin-bottom:2px}
+    .periodo,.menu-imp,header.cab,header .labs,.tabs,.nav button,.cambios,.nueva,.panel-ics,.panel-app,.favcard,.ag-cab a{display:none !important}
     .logo-uco{--h:36px}
     body{background:#fff} main{padding:8px 0} .grid,table{border-color:#bbb}
   }
@@ -213,23 +226,23 @@
 <div class="panel-ics" id="panel-ics" hidden></div>
 <div class="panel-ics panel-app" id="panel-app" hidden></div>
 <header class="cab"><div class="cab-in">
-  <h1 id="titulo"></h1>
-  <div class="sub" id="sub"></div>
+  <div class="labs" id="labs"></div>
+  <div class="tabs">
+    <button id="t-hoy">Hoy</button>
+    <button id="t-sem" class="on">Semana</button>
+    <button id="t-lis">Cuatrimestre</button>
+  </div>
+</div></header>
+<main>
+  <div id="fav-card"></div>
+  <div id="aviso-datos"></div>
+  <div class="solo-imp" id="tit-imp"></div>
   <div class="periodo" id="periodo" hidden>
     <label>Curso <select id="sel-curso"></select></label>
     <label>Cuatrimestre <select id="sel-cuatri"></select></label>
     <span id="cargando"></span>
   </div>
-  <div class="labs" id="labs"></div>
-  <div class="tabs">
-    <button id="t-hoy" hidden>Hoy</button>
-    <button id="t-sem" class="on">Semana</button>
-    <button id="t-lis">Lista del periodo</button>
-  </div>
-</div></header>
-<main>
-  <div id="aviso-datos"></div>
-  <div id="fav-card"></div>
+  <div class="sub" id="sub"></div>
   <div id="cambios"></div>
   <section id="v-hoy" hidden></section>
   <section id="v-sem">
@@ -239,14 +252,16 @@
       <button id="sig" title="Semana siguiente">▶</button>
       <button id="hoy">Esta semana</button>
       <span class="esp"></span>
-      <button onclick="imprimir('prep')" title="Lista de la semana para preparar y recoger las prácticas">📋 Hoja de preparación</button>
-      <button onclick="imprimir('semana')" title="Imprime solo la semana que se está viendo">Imprimir semana</button>
-      <button onclick="imprimir('todo')" title="Imprime todas las semanas del periodo, una por página">Imprimir todo el periodo</button>
+      <details class="menu-imp" id="menu-imp"><summary>🖨️ Imprimir ▾</summary><div>
+        <button onclick="imprimir('prep')">📋 Hoja de preparación de la semana<small>Para marcar lo preparado y recogido</small></button>
+        <button onclick="imprimir('semana')">Esta semana<small>Calendario de la semana que se está viendo</small></button>
+        <button onclick="imprimir('todo')">Todo el cuatrimestre<small>Una semana por página</small></button>
+      </div></details>
     </div>
     <div id="grid"></div>
   </section>
   <section id="v-lis" hidden>
-    <div class="nav"><span class="esp"></span><button onclick="window.print()">Imprimir</button></div>
+    <div class="nav"><span class="esp"></span><button onclick="window.print()">🖨️ Imprimir</button></div>
     <div id="lista"></div>
   </section>
   <div class="pie" id="pie"></div>
@@ -360,7 +375,10 @@ const hoyL = lunes(HOY);
 let primerL = lunes(dISO(DATOS.desde)), ultimoL = lunes(dISO(DATOS.hasta));
 let semana = (hoyL >= primerL && hoyL <= ultimoL) ? hoyL : primerL;
 const hoyEnPeriodo = () => HOY >= dISO(DATOS.desde) && HOY <= dISO(DATOS.hasta);
-let vista = hoyEnPeriodo() ? 'hoy' : 'sem';
+const DATOS_INI = DATOS;                         // periodo con el que se abre la página
+const DATOS_HOY = hoyEnPeriodo() ? DATOS : null;   // cuatrimestre que contiene el día de hoy
+let DATOS_SEL = DATOS;                           // periodo elegido para «Semana» y «Cuatrimestre»
+let vista = DATOS_HOY ? 'hoy' : 'sem';
 const ANCHO_MOVIL = 700;
 const tipoLargo = t => ({P: 'Prácticas', T: 'Teoría', S: 'Seminario', E: 'Examen'})[t] || (t ? '(' + t + ')' : '');
 
@@ -374,11 +392,13 @@ function tituloSel(labs){
 
 function cabecera(){
   const labs = selLabs();
-  $('#titulo').textContent = vista === 'hoy' ? 'Hoy y próximos días' : tituloSel(labs);
-  $('#sub').textContent = (DATOS.etiqueta ? DATOS.etiqueta + ': del ' : 'Periodo consultado: del ') + larga(dISO(DATOS.desde)) + ' al ' + larga(dISO(DATOS.hasta)) +
-    ' · Datos de SRA del ' + fmtGen(DATOS.generado);
+  const per = (DATOS.etiqueta ? DATOS.etiqueta + ': del ' : 'Periodo consultado: del ') + larga(dISO(DATOS.desde)) + ' al ' + larga(dISO(DATOS.hasta));
+  const perCorto = (PERIODOS && PERIODOS.length ? 'Del ' : 'Periodo consultado: del ') + larga(dISO(DATOS.desde)) + ' al ' + larga(dISO(DATOS.hasta));
+  $('#sub').textContent = (vista === 'hoy' ? '' : perCorto + ' · ') + 'Datos de SRA del ' + fmtGen(DATOS.generado);
+  $('#periodo').hidden = vista === 'hoy' || !PERIODOS || !PERIODOS.length;
+  $('#tit-imp').textContent = tituloSel(labs) + (DATOS.etiqueta ? ' · ' + DATOS.etiqueta : '');
   const cont = $('#labs'); cont.innerHTML = '';
-  cont.hidden = vista === 'hoy' || DATOS.laboratorios.length < 2;
+  cont.hidden = DATOS.laboratorios.length < 2;
   if (!cont.hidden) {
     const boton = (html, cls, fn, title) => { const b = document.createElement('button'); b.innerHTML = html; b.className = cls; if (title) b.title = title; b.onclick = fn; cont.appendChild(b); };
     if (fav) boton('★ Mis laboratorios', 'atajo' + (mismos([...sel], fav) ? ' on' : ''), () => { sel = new Set(fav); pintar(); }, 'Ver solo mis laboratorios');
@@ -386,7 +406,7 @@ function cabecera(){
     const sep = document.createElement('span'); sep.className = 'sepv'; cont.appendChild(sep);
     ordenados().forEach(c => {
       const l = labDe(c), on = sel.has(c);
-      boton('<span class="chk">' + (on ? '✓' : '') + '</span>' + (fav && fav.includes(c) ? '★ ' : '') + esc(l.nombre) + ' <small>(' + l.reservas.length + ')</small>',
+      boton('<span class="chk">' + (on ? '✓' : '') + '</span>' + (fav && fav.includes(c) ? '★ ' : '') + esc(l.nombre) + (vista === 'hoy' ? '' : ' <small>(' + l.reservas.length + ')</small>'),
         'lab' + (on ? ' on' : ''), () => { if (on && sel.size === 1) return; on ? sel.delete(c) : sel.add(c); pintar(); },
         on ? 'Quitar de la vista' : 'Añadir a la vista');
     });
@@ -441,7 +461,6 @@ function panelIcs(){
 // Selección de curso académico y cuatrimestre (versión web)
 function iniciarSelectores(){
   if (!PERIODOS || !PERIODOS.length) return;
-  $('#periodo').hidden = false;
   const cursos = [...new Set(PERIODOS.map(p => p.curso))].sort().reverse();
   $('#sel-curso').innerHTML = cursos.map(c => '<option value="' + c + '">' + c + (PERIODOS.some(p => p.curso === c && p.actual) ? ' (actual)' : '') + '</option>').join('');
   $('#sel-curso').value = DATOS.curso;
@@ -460,7 +479,7 @@ async function cargarPeriodo(id){
   $('#cargando').textContent = 'Cargando…';
   try {
     const d = await (await fetch(p.url, {cache: 'no-cache'})).json();
-    DATOS = Object.assign(d, {periodos: PERIODOS, ics: ICS, pwa: DATOS.pwa});
+    DATOS = DATOS_SEL = Object.assign(d, {periodos: PERIODOS, ics: ICS, pwa: DATOS.pwa});
     primerL = lunes(dISO(DATOS.desde)); ultimoL = lunes(dISO(DATOS.hasta));
     semana = (hoyL >= primerL && hoyL <= ultimoL) ? hoyL : primerL;
       pintar(); $('#cargando').textContent = '';
@@ -480,11 +499,9 @@ function cambios(labs){
   const orden = (a, b) => a.fecha.localeCompare(b.fecha) || a.ini.localeCompare(b.ini);
   nuevas.sort(orden); el.sort(orden);
   const N = DATOS.cambios_dias;
-  const donde = multi ? 'en ' + (vista === 'hoy' && fav ? 'mis laboratorios' : 'estos laboratorios') : 'en este laboratorio';
+  const donde = multi ? 'en ' + (fav && mismos(labs.map(l => l.codigo), fav) ? 'mis laboratorios' : 'estos laboratorios') : 'en este laboratorio';
   const desdeTxt = N ? 'en los últimos ' + N + ' días' : 'desde la consulta anterior (' + esc(fmtGen(vivos[0].consulta_anterior)) + ')';
-  if (!nuevas.length && !el.length){
-    c.innerHTML = '<div class="cambios">Sin cambios ' + donde + ' ' + desdeTxt + '.</div>'; return;
-  }
+  if (!nuevas.length && !el.length){ c.innerHTML = ''; return; }
   const det = r => r.detectado ? ' <span style="color:var(--muted)">— detectado el ' + corta(dISO(r.detectado)) + '</span>' : '';
   const item = r => '<li>' + (multi ? '<b>' + esc(corto(r.lab)) + ':</b> ' : '') + DIAS[(dISO(r.fecha).getDay()+6)%7] + ' ' + larga(dISO(r.fecha)) + ', ' + r.ini + '–' + r.fin + ': ' +
     esc(tipoTxt(r.tipo) + nombreRes(r)) + det(r) + '</li>';
@@ -539,30 +556,19 @@ function siguiente(labs, despuesDe){
 }
 function pintarHoy(){
   const v = $('#v-hoy');
-  const dias = Array.from({length: DIAS_AGENDA}, (_, i) => addD(HOY, i));
+  const dias = Array.from({length: DIAS_AGENDA}, (_, k) => addD(HOY, k));
   const finA = dias[dias.length - 1];
-  const mis = (fav || []).map(labDe).filter(Boolean);
-  const otros = DATOS.laboratorios.filter(l => !(fav || []).includes(l.codigo));
-  const sigTxt = labs => { const s = siguiente(labs, finA);
+  const labs = selLabs();
+  const sigTxt = (despues) => { const s = siguiente(labs, despues);
     return '<div class="ag-sig">' + (s ? 'Próxima reserva: <b>' + DIAS[(dISO(s.fecha).getDay()+6)%7].toLowerCase() + ' ' + larga(dISO(s.fecha)) + '</b>, ' + s.ini + ', ' +
       esc(s.asignatura) + (labs.length > 1 ? ' (' + esc(corto(s.lab)) + ')' : '') : 'No hay más reservas en SRA este cuatrimestre.') + '</div>'; };
-  let html = '';
-  if (mis.length) {
-    const a = agenda(mis, dias);
-    html += '<div class="ag-cab"><h2>' + (mis.length > 1 ? 'Mis laboratorios' : esc(mis[0].nombre)) + '</h2>' +
-      '<span>' + (mis.length > 1 ? mis.map(l => esc(corto(l))).join(' · ') + ' · ' : '') + '<a href="#" id="cambiar-fav">Cambiar</a></span></div>' +
-      '<div class="ag-caja">' + a.html + (a.total ? '' : sigTxt(mis)) + '</div>';
+  const cab = '<div class="ag-cab"><h2>Hoy y próximos días</h2><span>' + esc(tituloSel(labs)) + '</span></div>';
+  if (!DATOS_HOY) {   // agosto o fuera de los cuatrimestres
+    v.innerHTML = cab + '<div class="ag-caja"><div class="ag-vacio" style="margin-top:12px">Ahora mismo no hay ningún cuatrimestre en curso.</div>' + sigTxt(addD(HOY, -1)) + '</div>';
+    return;
   }
-  if (otros.length) {
-    const b = agenda(otros, dias);
-    const cuerpo = '<div class="ag-caja">' + b.html + (b.total ? '' : sigTxt(otros)) + '</div>';
-    html += mis.length
-      ? '<details class="ag-otros"><summary>Resto de laboratorios <small>· ' + b.total + ' reserva' + (b.total === 1 ? '' : 's') + ' en los próximos ' + DIAS_AGENDA + ' días · ' +
-        otros.map(l => esc(corto(l))).join(', ') + '</small></summary>' + cuerpo + '</details>'
-      : '<div class="ag-cab"><h2>Todos los laboratorios</h2></div>' + cuerpo;
-  }
-  v.innerHTML = html;
-  const cf = $('#cambiar-fav'); if (cf) cf.onclick = e => { e.preventDefault(); editandoFav = true; pintar(); window.scrollTo(0, 0); };
+  const a = agenda(labs, dias);
+  v.innerHTML = cab + '<div class="ag-caja">' + a.html + (a.total ? '' : sigTxt(finA)) + '</div>';
 }
 
 // ---------------------------------------------------------------------------
@@ -648,7 +654,8 @@ function construirSemana(L, SL, imprimir, labs){
 // Impresión: semana, todo el periodo u hoja de preparación
 // ---------------------------------------------------------------------------
 let modoImpresion = 'todo';   // Ctrl+P imprime todo el periodo
-function imprimir(modo){ modoImpresion = modo; window.print(); }
+function imprimir(modo){ modoImpresion = modo; const m = $('#menu-imp'); if (m) m.open = false; window.print(); }
+document.addEventListener('click', e => { const m = $('#menu-imp'); if (m && m.open && !m.contains(e.target)) m.open = false; });
 function cabeceraPagina(titulo){
   const logo = document.querySelector('.marca .logo-uco');
   const cab = document.createElement('div'); cab.className = 'pcab';
@@ -727,27 +734,16 @@ function pintarLista(){
 // ---------------------------------------------------------------------------
 function pintar(){
   if (!fav && !noPreguntar) editandoFav = true;   // primera visita: preguntar
-  if (vista === 'hoy' && !hoyEnPeriodo()) vista = 'sem';
+  // «Hoy» usa siempre el cuatrimestre en curso; «Semana» y «Cuatrimestre», el periodo elegido en los desplegables
+  DATOS = vista === 'hoy' ? (DATOS_HOY || DATOS_INI) : DATOS_SEL;
   cabecera(); tarjetaFav(); avisoDatos(); panelIcs();
-  cambios(vista === 'hoy' ? ((fav || []).length ? fav.map(labDe) : DATOS.laboratorios) : selLabs());
-  $('#t-hoy').hidden = !DATOS_HOY;   // visible en cualquier periodo: lleva al cuatrimestre en curso
+  cambios(selLabs());
   ['hoy', 'sem', 'lis'].forEach(v => { $('#t-' + v).className = vista === v ? 'on' : ''; $('#v-' + v).hidden = vista !== v; });
   if (vista === 'hoy') pintarHoy(); else if (vista === 'sem') pintarSemana(); else pintarLista();
 }
 
-// Datos del cuatrimestre que contiene el día de hoy (para la pestaña «Hoy» desde cualquier periodo)
-const DATOS_HOY = hoyEnPeriodo() ? DATOS : null;
 iniciarSelectores();
-$('#t-hoy').onclick = () => {
-  vista = 'hoy';
-  if (DATOS_HOY && DATOS !== DATOS_HOY) {
-    DATOS = DATOS_HOY;
-    primerL = lunes(dISO(DATOS.desde)); ultimoL = lunes(dISO(DATOS.hasta));
-    semana = (hoyL >= primerL && hoyL <= ultimoL) ? hoyL : primerL;
-    $('#sel-curso').value = DATOS.curso; llenarCuatris(DATOS.curso, DATOS.id);
-  }
-  pintar();
-};
+$('#t-hoy').onclick = () => { vista = 'hoy'; pintar(); };
 $('#t-sem').onclick = () => { vista = 'sem'; pintar(); };
 $('#t-lis').onclick = () => { vista = 'lis'; pintar(); };
 $('#ant').onclick = () => { semana = addD(semana, -7); pintarSemana(); };
