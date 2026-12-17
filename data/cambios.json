@@ -1,1 +1,16 @@
-[]
+[
+ {
+  "detectado": "2026-12-17",
+  "tipo": "nueva",
+  "lab": "0108LFV",
+  "reserva": {
+   "fecha": "2026-12-21",
+   "ini": "09:30",
+   "fin": "13:30",
+   "texto": "Actividad Jóvenes con Investigadores",
+   "tipo": "",
+   "asignatura": "Actividad Jóvenes con Investigadores",
+   "grupo": ""
+  }
+ }
+]
